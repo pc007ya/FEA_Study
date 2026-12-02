@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580">
+
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e8eef5" stroke-width="1"/>
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#137a47" stroke-width="2"/>
+    </pattern>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d92d20"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc6803"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6938ef"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f5cc0"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b54708"/>
+    </marker>
+    <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 2 L 10 5 L 0 8 z" fill="#526071"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "Consolas", monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #16202a; }
+    .subtitle { font-size: 13px; fill: #526071; }
+    .lbl-bold { font-size: 13px; font-weight: 700; fill: #16202a; }
+    .lbl { font-size: 12px; fill: #334155; }
+    .lbl-sm { font-size: 11px; fill: #475569; }
+    .red { fill: #b42318; font-weight: 700; font-size: 12.5px; }
+    .orange { fill: #b54708; font-weight: 700; font-size: 12.5px; }
+    .purple { fill: #5925dc; font-weight: 700; font-size: 12.5px; }
+    .green { fill: #0e6037; font-weight: 700; font-size: 12px; }
+    .blue { fill: #0f5cc0; font-weight: 700; font-size: 12.5px; }
+    .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }
+    .part { fill: #dce6f2; stroke: #334155; stroke-width: 2; }
+    .fixture { fill: #e2e8f0; stroke: #475569; stroke-width: 1.8; stroke-dasharray: 5 3; }
+    .fixed-bar { fill: url(#hatch); stroke: #137a47; stroke-width: 2; }
+  </style>
+
+  <rect width="1100" height="580" fill="#f8fafc"/>
+  <rect x="16" y="16" width="1068" height="548" fill="url(#grid)" stroke="#cbd5e1" stroke-width="1.5" rx="12"/>
+  <rect x="16" y="16" width="1068" height="64" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="12"/>
+  <text x="36" y="45" class="title">FRAME EBIKE（電輔車車架）FEA 邊界條件、施力點與載重示意圖</text>
+  <text x="36" y="66" class="subtitle">ISO 4210-6:2023 &amp; EN 15194 基準｜後軸鉸支座 + 前軸滾支座 + 踏頻／水平／垂向／碟煞／馬達扭矩</text>
+
+  <!-- Main Side View -->
+  <rect x="34" y="96" width="1032" height="408" class="box"/>
+  <text x="52" y="122" class="lbl-bold">側視圖（X-Z 平面）：ISO 4210-6:2023 &amp; EN 15194 電輔車架邊界、固定約束與五大工況</text>
+
+  <!-- Frame tubes -->
+  <!-- Rear dropout (210, 385), BB/Motor (470, 395), Seat cluster (395, 225), Head tube top (755, 195), Head tube bot (772, 258), Front axle (855, 385) -->
+  <!-- Chainstay & Seatstay -->
+  <line x1="210" y1="385" x2="470" y2="395" stroke="#334155" stroke-width="11" stroke-linecap="round"/>
+  <line x1="210" y1="385" x2="395" y2="225" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+  <!-- Seat tube -->
+  <line x1="470" y1="395" x2="388" y2="205" stroke="#334155" stroke-width="13" stroke-linecap="round"/>
+  <!-- Top tube -->
+  <line x1="395" y1="225" x2="756" y2="205" stroke="#334155" stroke-width="12" stroke-linecap="round"/>
+  <!-- Down tube (E-bike battery integrated thick tube) -->
+  <line x1="485" y1="382" x2="766" y2="248" stroke="#1e293b" stroke-width="24" stroke-linecap="round"/>
+  <line x1="485" y1="382" x2="766" y2="248" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round"/>
+  <text x="580" y="302" class="lbl-sm" transform="rotate(-25 580 302)">下管電池整合開口</text>
+  <!-- Head tube -->
+  <line x1="752" y1="186" x2="775" y2="266" stroke="#334155" stroke-width="18" stroke-linecap="round"/>
+  <!-- Dummy fork -->
+  <line x1="772" y1="260" x2="855" y2="385" stroke="#475569" stroke-width="9" stroke-dasharray="6 4"/>
+  <!-- Dummy seatpost -->
+  <line x1="388" y1="205" x2="368" y2="155" stroke="#475569" stroke-width="9" stroke-dasharray="5 3"/>
+
+  <!-- Mid-drive motor housing -->
+  <circle cx="470" cy="395" r="28" fill="#fef3c7" stroke="#b54708" stroke-width="2.2"/>
+  <circle cx="470" cy="395" r="7" fill="#b54708"/>
+
+  <!-- Rear Axle Pin Support -->
+  <circle cx="210" cy="385" r="8" fill="#137a47"/>
+  <polygon points="210,393 192,424 228,424" fill="none" stroke="#137a47" stroke-width="2.5"/>
+  <rect x="180" y="424" width="60" height="14" class="fixed-bar"/>
+  <text x="122" y="456" class="green">後軸鉸支座（Pin）</text>
+  <text x="108" y="472" class="lbl-sm">UX=UY=UZ=0，RY 自由旋轉</text>
+
+  <!-- Front Axle Roller Support -->
+  <circle cx="855" cy="385" r="8" fill="#137a47"/>
+  <polygon points="855,393 837,420 873,420" fill="none" stroke="#137a47" stroke-width="2.5"/>
+  <circle cx="844" cy="426" r="5" fill="none" stroke="#137a47" stroke-width="2"/>
+  <circle cx="866" cy="426" r="5" fill="none" stroke="#137a47" stroke-width="2"/>
+  <rect x="825" y="432" width="60" height="12" class="fixed-bar"/>
+  <text x="795" y="462" class="green">前軸滾支座（Roller）</text>
+  <text x="772" y="478" class="lbl-sm">UY=UZ=0，UX 軸距方向自由滑動</text>
+
+  <!-- LC1 Pedalling Force -->
+  <line x1="470" y1="395" x2="542" y2="438" stroke="#dc6803" stroke-width="3" stroke-dasharray="4 2"/>
+  <circle cx="542" cy="438" r="5" fill="#dc6803"/>
+  <line x1="542" y1="438" x2="542" y2="488" stroke="#dc6803" stroke-width="3.5" marker-end="url(#arr-orange)"/>
+  <text x="556" y="454" class="orange">LC1 踏頻疲勞 (Clause 4.3)</text>
+  <text x="556" y="470" class="lbl-sm">175 mm 曲柄 @45°、側偏 150 mm、傾 7.5°</text>
+  <text x="556" y="486" class="orange">City: 1,000 N｜MTB/E-MTB: 1,200 N (10萬次)</text>
+
+  <!-- LC2 Horizontal Forces at Front Axle -->
+  <line x1="870" y1="385" x2="965" y2="385" stroke="#d92d20" stroke-width="3.5" marker-end="url(#arr-red)"/>
+  <line x1="840" y1="385" x2="765" y2="385" stroke="#d92d20" stroke-width="3.5" marker-end="url(#arr-red)"/>
+  <text x="862" y="340" class="red">LC2 水平前後疲勞 (4.4)</text>
+  <text x="862" y="356" class="lbl-sm">施力點：前軸中心 REF_FRONT</text>
+  <text x="862" y="372" class="red">MTB: +1,200 / -600 N</text>
+
+  <!-- LC3 Vertical Force on Dummy Seatpost -->
+  <circle cx="368" cy="155" r="6" fill="#d92d20"/>
+  <line x1="368" y1="98" x2="368" y2="146" stroke="#d92d20" stroke-width="3.8" marker-end="url(#arr-red)"/>
+  <text x="385" y="148" class="red">LC3 垂向疲勞 (Clause 4.5)：1,200 N (MTB) / 1,000 N (City)</text>
+  <text x="385" y="165" class="lbl-sm">施力點：模擬座管距立管頂 70 mm 向下（50,000 cycles）</text>
+
+  <!-- LC4 Rear Brake Torque -->
+  <circle cx="242" cy="348" r="5" fill="#6938ef"/>
+  <line x1="242" y1="348" x2="155" y2="310" stroke="#6938ef" stroke-width="3.2" marker-end="url(#arr-purple)"/>
+  <text x="52" y="276" class="purple">LC4 後碟煞制動 (4.6.2 / 4.6.3)</text>
+  <text x="52" y="292" class="lbl-sm">靜力 700 N 後 / 300 N 前</text>
+  <text x="52" y="308" class="lbl-sm">疲勞 500 N 後 / 50 N 前 (2萬次)</text>
+
+  <!-- LC5 Motor Torque -->
+  <path d="M 435 375 A 42 42 0 1 1 452 432" fill="none" stroke="#6938ef" stroke-width="3" marker-end="url(#arr-purple)"/>
+  <text x="275" y="424" class="purple">LC5 馬達扭矩 (EN 15194)</text>
+  <text x="275" y="440" class="lbl-sm">中置鎖點反力矩 85–120 N·m</text>
+
+  <!-- Legend -->
+  <rect x="34" y="518" width="1032" height="34" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="7"/>
+  <rect x="50" y="528" width="18" height="14" class="fixed-bar"/>
+  <text x="75" y="539" class="green">固定邊界 / 治具約束</text>
+  <line x1="225" y1="535" x2="260" y2="535" stroke="#d92d20" stroke-width="3" marker-end="url(#arr-red)"/>
+  <text x="268" y="539" class="red">靜力主載荷</text>
+  <line x1="365" y1="535" x2="400" y2="535" stroke="#dc6803" stroke-width="3" marker-end="url(#arr-orange)"/>
+  <text x="408" y="539" class="orange">側彎 / 疲勞載荷</text>
+  <line x1="535" y1="535" x2="570" y2="535" stroke="#6938ef" stroke-width="3" marker-end="url(#arr-purple)"/>
+  <text x="578" y="539" class="purple">扭矩 / 煞車 / 馬達力矩</text>
+  <circle cx="755" cy="535" r="5" fill="#d92d20"/>
+  <text x="768" y="539" class="lbl-bold">施力參考點（REF）</text>
+  <line x1="905" y1="535" x2="940" y2="535" stroke="#b54708" stroke-width="2.5" stroke-dasharray="4 2" marker-end="url(#arr-yellow)"/>
+  <text x="948" y="539" class="lbl-bold">螺栓預壓</text>
+</svg>

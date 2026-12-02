@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580">
+
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e8eef5" stroke-width="1"/>
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#137a47" stroke-width="2"/>
+    </pattern>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d92d20"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc6803"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6938ef"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f5cc0"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b54708"/>
+    </marker>
+    <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 2 L 10 5 L 0 8 z" fill="#526071"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "Consolas", monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #16202a; }
+    .subtitle { font-size: 13px; fill: #526071; }
+    .lbl-bold { font-size: 13px; font-weight: 700; fill: #16202a; }
+    .lbl { font-size: 12px; fill: #334155; }
+    .lbl-sm { font-size: 11px; fill: #475569; }
+    .red { fill: #b42318; font-weight: 700; font-size: 12.5px; }
+    .orange { fill: #b54708; font-weight: 700; font-size: 12.5px; }
+    .purple { fill: #5925dc; font-weight: 700; font-size: 12.5px; }
+    .green { fill: #0e6037; font-weight: 700; font-size: 12px; }
+    .blue { fill: #0f5cc0; font-weight: 700; font-size: 12.5px; }
+    .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }
+    .part { fill: #dce6f2; stroke: #334155; stroke-width: 2; }
+    .fixture { fill: #e2e8f0; stroke: #475569; stroke-width: 1.8; stroke-dasharray: 5 3; }
+    .fixed-bar { fill: url(#hatch); stroke: #137a47; stroke-width: 2; }
+  </style>
+
+  <rect width="1100" height="580" fill="#f8fafc"/>
+  <rect x="16" y="16" width="1068" height="548" fill="url(#grid)" stroke="#cbd5e1" stroke-width="1.5" rx="12"/>
+  <rect x="16" y="16" width="1068" height="64" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="12"/>
+  <text x="36" y="45" class="title">Fork（前叉）FEA 邊界條件、施力點與載重示意圖</text>
+  <text x="36" y="66" class="subtitle">ISO 4210-6:2023 基準｜模擬頭管上下碗組固定 + 前軸 REF_AXLE 彎曲／疲勞／拉拔 + 365 mm 碟煞力臂</text>
+
+  <!-- Left Panel: Side View (Static, Fatigue, Impact, Tensile) -->
+  <rect x="34" y="96" width="560" height="408" class="box"/>
+  <text x="52" y="122" class="lbl-bold">側視圖（X-Z 平面）：ISO 4210-6 前叉彎曲、疲勞與軸向拉拔</text>
+
+  <!-- Simulated Head Tube / Headset Fixture -->
+  <rect x="312" y="155" width="58" height="24" class="fixed-bar"/>
+  <rect x="312" y="255" width="58" height="24" class="fixed-bar"/>
+  <rect x="325" y="140" width="32" height="145" class="part"/>
+  <text x="382" y="172" class="green">上碗組支承固定</text>
+  <text x="382" y="272" class="green">下碗組支承固定（Crown Race）</text>
+  <text x="382" y="218" class="lbl-sm">模擬頭管治具（保留舵管</text>
+  <text x="382" y="234" class="lbl-sm">在上下碗間之真實彎曲）</text>
+
+  <!-- Fork Crown & Blade with Rake -->
+  <path d="M 320 280 L 362 280 L 372 308 L 315 308 Z" class="part"/>
+  <path d="M 330 308 L 352 308 L 392 435 L 372 435 Z" class="part"/>
+  <!-- Front axle REF_AXLE -->
+  <circle cx="382" cy="435" r="8" fill="#d92d20"/>
+  <text x="400" y="438" class="lbl-bold">前軸耦合點 REF_AXLE</text>
+
+  <!-- LC1 Static Bending 1200 N rearward -->
+  <line x1="372" y1="435" x2="235" y2="435" stroke="#d92d20" stroke-width="3.8" marker-end="url(#arr-red)"/>
+  <text x="48" y="422" class="red">LC1 靜力彎曲 (5.3): 1,200 N</text>
+  <text x="48" y="439" class="lbl-sm">垂直舵管軸線向後（1 min）</text>
+
+  <!-- LC2 Bending Fatigue ±620 N -->
+  <line x1="392" y1="418" x2="490" y2="418" stroke="#dc6803" stroke-width="3.2" marker-end="url(#arr-orange)"/>
+  <line x1="372" y1="418" x2="274" y2="418" stroke="#dc6803" stroke-width="3.2" marker-end="url(#arr-orange)"/>
+  <text x="48" y="380" class="orange">LC2 彎曲疲勞 (5.5): ±620 N</text>
+  <text x="48" y="396" class="lbl-sm">前後雙向交變（100,000 cycles）</text>
+
+  <!-- LC5 Tensile 5000 N -->
+  <line x1="382" y1="446" x2="382" y2="492" stroke="#0f5cc0" stroke-width="3" marker-end="url(#arr-blue)"/>
+  <text x="200" y="484" class="blue">LC5 軸向拉拔 (5.2.2): 5,000 N</text>
+
+  <!-- LC5 Torque 80 Nm -->
+  <path d="M 310 132 C 310 116, 372 116, 372 132" fill="none" stroke="#6938ef" stroke-width="2.8" marker-end="url(#arr-purple)"/>
+  <text x="108" y="138" class="purple">扭轉測試 (5.4.3): 80 N·m</text>
+
+  <!-- Right Panel: Disc Brake Torque Arm (5.6.2 / 5.6.4) -->
+  <rect x="610" y="96" width="456" height="408" class="box"/>
+  <text x="628" y="122" class="lbl-bold">碟煞制動工況（Clause 5.6.2 / 5.6.4）：365 mm 力臂</text>
+
+  <!-- Steerer & Blade -->
+  <rect x="860" y="155" width="46" height="22" class="fixed-bar"/>
+  <rect x="860" y="235" width="46" height="22" class="fixed-bar"/>
+  <rect x="872" y="145" width="22" height="115" class="part"/>
+  <path d="M 870 260 L 896 260 L 920 420 L 902 420 Z" class="part"/>
+  <!-- Caliper Mount -->
+  <rect x="874" y="355" width="26" height="40" rx="4" fill="#fef3c7" stroke="#b54708" stroke-width="2"/>
+  <text x="926" y="378" class="orange">碟煞座鎖孔</text>
+  <text x="926" y="394" class="lbl-sm">(PM / FM)</text>
+
+  <!-- Front axle + 365 mm torque arm -->
+  <circle cx="911" cy="420" r="7" fill="#334155"/>
+  <line x1="911" y1="420" x2="911" y2="270" stroke="#6938ef" stroke-width="3" stroke-dasharray="6 3"/>
+  <line x1="911" y1="420" x2="884" y2="375" stroke="#6938ef" stroke-width="2.5"/>
+  <circle cx="911" cy="270" r="6" fill="#6938ef"/>
+
+  <!-- Dimension 365 mm -->
+  <line x1="948" y1="270" x2="948" y2="420" stroke="#526071" stroke-width="1.5" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <text x="956" y="346" class="lbl-bold">力臂</text>
+  <text x="956" y="362" class="lbl-bold">365 mm</text>
+
+  <!-- Brake force 1000 N / 600 N rearward -->
+  <line x1="904" y1="270" x2="735" y2="270" stroke="#6938ef" stroke-width="3.8" marker-end="url(#arr-purple)"/>
+  <text x="632" y="254" class="purple">LC3 靜力煞車 (5.6.2): 1,000 N</text>
+  <text x="632" y="294" class="purple">等效煞車力矩 = 365 N·m (1 min)</text>
+
+  <line x1="904" y1="316" x2="775" y2="316" stroke="#dc6803" stroke-width="3" stroke-dasharray="5 3" marker-end="url(#arr-orange)"/>
+  <text x="632" y="338" class="orange">LC4 碟煞座疲勞 (5.6.4): 600 N</text>
+  <text x="632" y="355" class="lbl-sm">20,000 cycles（碳纖含 100°C 1,000 次）</text>
+
+  <rect x="632" y="438" width="412" height="52" fill="#f8fafc" stroke="#cbd5e1" rx="7"/>
+  <text x="646" y="460" class="lbl-sm">• 衝擊測試（5.4.1）：22.5 kg 落錘於前軸向後衝擊（複材 640 mm）</text>
+  <text x="646" y="478" class="lbl-sm">• 重點熱點：下碗座圓角、肩蓋交界、左側碟煞座鎖孔與勾爪</text>
+
+  <!-- Legend -->
+  <rect x="34" y="518" width="1032" height="34" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="7"/>
+  <rect x="50" y="528" width="18" height="14" class="fixed-bar"/>
+  <text x="75" y="539" class="green">固定邊界 / 治具約束</text>
+  <line x1="225" y1="535" x2="260" y2="535" stroke="#d92d20" stroke-width="3" marker-end="url(#arr-red)"/>
+  <text x="268" y="539" class="red">靜力主載荷</text>
+  <line x1="365" y1="535" x2="400" y2="535" stroke="#dc6803" stroke-width="3" marker-end="url(#arr-orange)"/>
+  <text x="408" y="539" class="orange">側彎 / 疲勞載荷</text>
+  <line x1="535" y1="535" x2="570" y2="535" stroke="#6938ef" stroke-width="3" marker-end="url(#arr-purple)"/>
+  <text x="578" y="539" class="purple">扭矩 / 煞車 / 馬達力矩</text>
+  <circle cx="755" cy="535" r="5" fill="#d92d20"/>
+  <text x="768" y="539" class="lbl-bold">施力參考點（REF）</text>
+  <line x1="905" y1="535" x2="940" y2="535" stroke="#b54708" stroke-width="2.5" stroke-dasharray="4 2" marker-end="url(#arr-yellow)"/>
+  <text x="948" y="539" class="lbl-bold">螺栓預壓</text>
+</svg>

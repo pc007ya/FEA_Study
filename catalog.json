@@ -9,7 +9,7 @@
       "labelZh": "龍頭",
       "standard": "ISO 4210-5 MTB / 電輔重載",
       "status": "active",
-      "summary": "含可調角度高把位電輔龍頭與標竿對照。完整收錄虛擬舵管與把管治具、6061-T6 本體、10.9/12.9 螺絲預壓及 LC1–LC4 載重工況。",
+      "summary": "虛擬 Ø28.6 舵管固定＋Ø31.8 把管 REF_BAR 耦合；前彎 1,600 / 2,600 N @45°、側彎 1,000 N（320 N·m）、扭轉 50 N·m。",
       "mainPage": "stem/README.md",
       "projects": [
         {
@@ -25,46 +25,15 @@
               "path": "stem/stem-v5/rev1/STEM_V5_FEA_Report.md"
             },
             {
-              "tag": "Rev.1",
-              "status": "note",
-              "title": "幾何前處理與同條件對照",
-              "path": "stem/stem-v5/rev1/01_幾何檢查與同條件對照.md"
-            },
-            {
               "tag": "Rev.2",
               "status": "planned",
               "title": "Rev.2 改圖與複測待辦清單",
               "path": "stem/stem-v5/rev2/README.md"
-            },
-            {
-              "tag": "Handoff",
-              "status": "note",
-              "title": "對話交接與雲端 CAD 索引",
-              "path": "stem/stem-v5/STEM_V5_Conversation_Handoff.md"
-            }
-          ]
-        },
-        {
-          "id": "trek-5330566",
-          "name": "TREK 5330566",
-          "subtitle": "80 mm Charter+ 可調龍頭（對標基準）",
-          "overview": "stem/trek-5330566/README.md",
-          "versions": [
-            {
-              "tag": "Baseline",
-              "status": "done",
-              "title": "TREK 5330566 FEA 完整報告",
-              "path": "stem/trek-5330566/baseline/TREK_5330566_FEA_Report.md"
             }
           ]
         }
       ],
-      "comparisons": [
-        {
-          "title": "STEM_V5 Rev.1 vs TREK 5330566 同條件對標報告",
-          "path": "stem/comparisons/stem-v5-rev1-vs-trek-5330566/STEM_V5_vs_TREK_5330566_Comparison.md"
-        }
-      ]
+      "comparisons": []
     },
     {
       "id": "handlebar",
@@ -72,7 +41,7 @@
       "labelZh": "車把",
       "standard": "ISO 4210-5",
       "status": "ready",
-      "summary": "平把、燕把、彎把與整合把。主頁已建立中央把夾固定治具、握把端載荷套筒與側彎／同向／異向疲勞邊界條件規範。",
+      "summary": "中央把夾固定＋距兩把端 50 mm 施力；單側靜力 1,000 N（MTB）、異向疲勞 250–320 N、同向疲勞 250–450 N。",
       "mainPage": "handlebar/README.md",
       "projects": [],
       "comparisons": []
@@ -81,9 +50,9 @@
       "id": "frame-ebike",
       "name": "FRAME EBIKE",
       "labelZh": "電輔車車架",
-      "standard": "ISO 4210-6 / EN 15194",
+      "standard": "ISO 4210-6:2023 / EN 15194",
       "status": "ready",
-      "summary": "中置馬達與下管電池整合車架。主頁已建立前後軸鉸支／滾支約束、模擬前叉與踏頻／衝擊／煞車／馬達扭矩載重邊界規範。",
+      "summary": "後軸鉸支＋前軸滾支；踏頻 1,000–1,200 N、水平 ±450–1,200 N、垂向 1,000–1,200 N、後碟煞 700 N 與馬達扭矩 85–120 N·m。",
       "mainPage": "frame-ebike/README.md",
       "projects": [],
       "comparisons": []
@@ -92,9 +61,9 @@
       "id": "seatpost",
       "name": "Seatpost",
       "labelZh": "座管",
-      "standard": "ISO 4210-9",
+      "standard": "ISO 4210-9:2023",
       "status": "ready",
-      "summary": "固定座管、避震座管與升降座管。主頁已建立最小插入線模擬立管固定治具、座頭螺栓預壓與後仰彎矩靜力／疲勞規範。",
+      "summary": "73° 傾角最小插入線固定；座夾後方 70 mm 疲勞 1,000–1,200 N、座夾中心靜力 2,000 N、防滑垂向 650 N / 水平 250 N。",
       "mainPage": "seatpost/README.md",
       "projects": [],
       "comparisons": []
@@ -103,9 +72,9 @@
       "id": "fork",
       "name": "Fork",
       "labelZh": "前叉",
-      "standard": "ISO 4210-6",
+      "standard": "ISO 4210-6:2023",
       "status": "ready",
-      "summary": "剛性與電輔重載前叉。主頁已建立模擬頭管上下碗組支承治具、前軸耦合點與前後彎曲／衝擊／前碟煞扭矩邊界規範。",
+      "summary": "模擬頭管上下碗組固定；前軸靜力彎曲 1,200 N、彎曲疲勞 ±620 N、365 mm 力臂靜力煞車 1,000 N、碟煞疲勞 600 N、拉拔 5,000 N。",
       "mainPage": "fork/README.md",
       "projects": [],
       "comparisons": []

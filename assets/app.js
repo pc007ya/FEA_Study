@@ -220,22 +220,11 @@
             <span class="badge badge-done">已完成</span>
           </div>
           <div class="std">ISO 4210-5 MTB｜0° & +30°｜10.9 & 12.9</div>
-          <p>40,285 C3D10 元素組裝求解。側向剛性硬 3.6 倍、下座輕 23% 且強度過關；明確定位上臂耳座與前蓋側耳兩項 Rev.2 強化點。</p>
+          <p>40,285 C3D10 元素組裝求解。下座（227 g，SF 2.27–3.17）、後置夾塊與側向剛性（3.48–3.50 mm）表現優異；明確定位上臂耳座與前蓋側耳兩項 Rev.2 強化點。</p>
           <div class="cat-card-actions">
             <a class="chip-link" href="#doc=${encodeURIComponent('stem/stem-v5/rev1/STEM_V5_FEA_Report.md')}">開啟 Rev.1 報告</a>
             <a class="chip-link secondary" href="#doc=${encodeURIComponent('stem/stem-v5/rev2/README.md')}">Rev.2 待辦</a>
-          </div>
-        </article>
-        <article class="cat-card">
-          <div class="cat-card-top">
-            <h3>TREK 5330566 (Charter+)</h3>
-            <span class="badge badge-done">對標基準</span>
-          </div>
-          <div class="std">ISO 4210-5 MTB｜65,489 C3D10 元素</div>
-          <p>同條件 DOE 正面對照。厚壁全包樞軸耳座表現優異（SF 3.56），但分離式窄前蓋與前置夾塊在 MTB 重載下顯著降伏。</p>
-          <div class="cat-card-actions">
-            <a class="chip-link" href="#doc=${encodeURIComponent('stem/trek-5330566/baseline/TREK_5330566_FEA_Report.md')}">開啟 TREK 報告</a>
-            <a class="chip-link secondary" href="#doc=${encodeURIComponent('stem/comparisons/stem-v5-rev1-vs-trek-5330566/STEM_V5_vs_TREK_5330566_Comparison.md')}">雙方對比儀表板</a>
+            <a class="chip-link secondary" href="#doc=${encodeURIComponent('stem/README.md')}">龍頭邊界規範</a>
           </div>
         </article>
       </section>
