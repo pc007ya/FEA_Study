@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e8eef5" stroke-width="1"/>
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#137a47" stroke-width="2"/>
+    </pattern>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d92d20"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc6803"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6938ef"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f5cc0"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "Consolas", monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #16202a; }
+    .subtitle { font-size: 13px; fill: #526071; }
+    .lbl-bold { font-size: 13px; font-weight: 700; fill: #16202a; }
+    .lbl { font-size: 12px; fill: #334155; }
+    .lbl-sm { font-size: 11px; fill: #475569; }
+    .red { fill: #b42318; font-weight: 700; font-size: 12.5px; }
+    .orange { fill: #b54708; font-weight: 700; font-size: 12.5px; }
+    .purple { fill: #5925dc; font-weight: 700; font-size: 12.5px; }
+    .green { fill: #0e6037; font-weight: 700; font-size: 12px; }
+    .blue { fill: #0f5cc0; font-weight: 700; font-size: 12.5px; }
+    .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }
+    .fixed-bar { fill: url(#hatch); stroke: #137a47; stroke-width: 2; }
+  </style>
+
+  <rect width="1100" height="580" fill="#f8fafc"/>
+  <rect x="16" y="16" width="1068" height="548" fill="url(#grid)" stroke="#cbd5e1" stroke-width="1.5" rx="12"/>
+  <rect x="16" y="16" width="1068" height="64" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="12"/>
+  <text x="36" y="45" class="title">Full-Bike Impact（整車落下與跳躍衝擊）FEA 邊界條件、配重與連接件示意圖</text>
+  <text x="36" y="66" class="subtitle">Explicit / Transient Dynamics｜初速度落地法 v = √(2gh) + 避震彈簧阻尼連接件 + ISO 4210-6 4.2 整車落下基準</text>
+
+  <!-- Left Panel: E-MTB Jump Landing Drop Test -->
+  <rect x="34" y="96" width="650" height="408" class="box"/>
+  <text x="52" y="122" class="lbl-bold">工況 A｜E-MTB 跳躍落地衝擊（Drop Test，初速度 v = √(2gh) 貼地 1–2 mm 啟動）</text>
+
+  <!-- Rigid Ground -->
+  <rect x="52" y="454" width="614" height="18" class="fixed-bar"/>
+  <text x="235" y="490" class="green">剛性地面 Rigid Ground（UX = UY = UZ = 0，輪胎／地面摩擦接觸）</text>
+
+  <!-- Rear Wheel & Front Wheel -->
+  <circle cx="165" cy="390" r="60" fill="none" stroke="#475569" stroke-width="7"/>
+  <circle cx="165" cy="390" r="46" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="165" cy="390" r="7" fill="#334155"/>
+
+  <circle cx="545" cy="390" r="60" fill="none" stroke="#475569" stroke-width="7"/>
+  <circle cx="545" cy="390" r="46" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="545" cy="390" r="7" fill="#334155"/>
+
+  <!-- Frame Geometry (Full-Suspension E-MTB) -->
+  <!-- Chainstay & Seatstay -->
+  <line x1="165" y1="390" x2="318" y2="395" stroke="#334155" stroke-width="9" stroke-linecap="round"/>
+  <line x1="165" y1="390" x2="278" y2="275" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
+  <!-- Seat tube -->
+  <line x1="318" y1="395" x2="268" y2="232" stroke="#334155" stroke-width="11" stroke-linecap="round"/>
+  <!-- Top tube -->
+  <line x1="274" y1="255" x2="466" y2="225" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+  <!-- Down tube with battery -->
+  <line x1="330" y1="382" x2="474" y2="262" stroke="#1e293b" stroke-width="20" stroke-linecap="round"/>
+  <line x1="330" y1="382" x2="474" y2="262" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round"/>
+  <!-- Head tube -->
+  <line x1="462" y1="210" x2="480" y2="274" stroke="#334155" stroke-width="16" stroke-linecap="round"/>
+  <!-- Stem & Bar -->
+  <line x1="462" y1="210" x2="495" y2="195" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Front Suspension Fork (1D Spring-Damper Connector) -->
+  <line x1="480" y1="274" x2="545" y2="390" stroke="#6938ef" stroke-width="6" stroke-dasharray="6 4"/>
+  <text x="526" y="294" class="purple">前叉避震連接件</text>
+  <text x="526" y="310" class="lbl-sm">1D 彈簧＋阻尼＋觸底止擋</text>
+
+  <!-- Rear Shock (1D Spring-Damper Connector) -->
+  <line x1="286" y1="274" x2="386" y2="322" stroke="#6938ef" stroke-width="5" stroke-dasharray="5 3"/>
+  <text x="304" y="292" class="purple">後避震器</text>
+
+  <!-- Lumped Masses -->
+  <!-- Rider Saddle / BB / Bar -->
+  <circle cx="262" cy="212" r="10" fill="#fef3c7" stroke="#dc6803" stroke-width="2.5"/>
+  <text x="112" y="198" class="orange">騎士集中質量（座墊/五通/把）</text>
+  <text x="112" y="214" class="lbl-sm">合計 80–100 kg（依姿態分配）</text>
+
+  <!-- Motor mass -->
+  <circle cx="318" cy="395" r="16" fill="#fef3c7" stroke="#b54708" stroke-width="2.2"/>
+  <text x="275" y="434" class="orange">馬達 3.0 kg + 站姿踏板配重</text>
+
+  <!-- Battery mass -->
+  <circle cx="404" cy="322" r="9" fill="#dbeafe" stroke="#0f5cc0" stroke-width="2"/>
+  <text x="382" y="362" class="blue">電池 4.0 kg</text>
+
+  <!-- Initial Velocity Arrows -->
+  <line x1="165" y1="268" x2="165" y2="318" stroke="#d92d20" stroke-width="3.5" marker-end="url(#arr-red)"/>
+  <line x1="545" y1="215" x2="545" y2="265" stroke="#d92d20" stroke-width="3.5" marker-end="url(#arr-red)"/>
+  <text x="52" y="152" class="red">全車初始落地速度 v_z = -√(2gh) + 重力 g = 9.81 m/s²</text>
+  <text x="52" y="168" class="lbl-sm">LC1: h = 0.6 m (3.43 m/s)｜1.0 m (4.43 m/s)｜1.5 m (5.42 m/s)</text>
+
+  <!-- Ground reaction arrows -->
+  <line x1="165" y1="452" x2="165" y2="412" stroke="#137a47" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <line x1="545" y1="452" x2="545" y2="412" stroke="#137a47" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+
+  <!-- Right Panel: ISO 4210-6 4.2 Falling-Frame & Solver Guide -->
+  <rect x="700" y="96" width="366" height="408" class="box"/>
+  <text x="718" y="122" class="lbl-bold">工況 B｜ISO 4210-6 4.2 整車落下衝擊</text>
+
+  <!-- Pivoted Frame on Rear Axle -->
+  <circle cx="765" cy="300" r="7" fill="#137a47"/>
+  <polygon points="765,307 750,332 780,332" fill="none" stroke="#137a47" stroke-width="2"/>
+  <rect x="740" y="332" width="50" height="12" class="fixed-bar"/>
+  <text x="720" y="360" class="green">後軸鉸支轉軸</text>
+
+  <!-- Tilted frame dropping onto steel anvil -->
+  <line x1="765" y1="300" x2="870" y2="295" stroke="#334155" stroke-width="6"/>
+  <line x1="765" y1="300" x2="840" y2="225" stroke="#334155" stroke-width="5"/>
+  <line x1="870" y1="295" x2="840" y2="225" stroke="#334155" stroke-width="6"/>
+  <line x1="840" y1="225" x2="965" y2="200" stroke="#334155" stroke-width="6"/>
+  <line x1="870" y1="295" x2="972" y2="225" stroke="#334155" stroke-width="9"/>
+  <line x1="965" y1="200" x2="1012" y2="286" stroke="#475569" stroke-width="6" stroke-dasharray="5 3"/>
+
+  <!-- 3 Masses M1, M2, M3 -->
+  <circle cx="835" cy="208" r="10" fill="#fef3c7" stroke="#dc6803" stroke-width="2"/>
+  <text x="726" y="196" class="orange">M1: 30 kg (座管)</text>
+  <circle cx="965" cy="186" r="8" fill="#fef3c7" stroke="#dc6803" stroke-width="2"/>
+  <text x="920" y="168" class="orange">M2: 10 kg (頭管)</text>
+  <circle cx="870" cy="295" r="12" fill="#fef3c7" stroke="#dc6803" stroke-width="2"/>
+  <text x="842" y="330" class="orange">M3: 50 kg (五通)</text>
+
+  <!-- Anvil & drop height -->
+  <rect x="985" y="332" width="60" height="14" class="fixed-bar"/>
+  <line x1="1015" y1="292" x2="1015" y2="328" stroke="#d92d20" stroke-width="2.5" marker-end="url(#arr-red)"/>
+  <text x="930" y="362" class="red">落高 200 mm 撞擊鋼砧</text>
+
+  <!-- Solver Comparison Box -->
+  <rect x="718" y="382" width="330" height="106" fill="#f8fafc" stroke="#cbd5e1" rx="8"/>
+  <text x="732" y="404" class="lbl-bold">雲端開源求解策略（對標 Abaqus Explicit）</text>
+  <text x="732" y="426" class="lbl">• CalculiX *DYNAMIC：彈塑性＋1D 避震瞬態校核</text>
+  <text x="732" y="447" class="lbl">• OpenRadioss：大變形壓潰、多體接觸與碰撞動畫</text>
+  <text x="732" y="468" class="lbl-sm">• 重點輸出：頭管／連桿峰值應力、PEEQ 塑性應變</text>
+
+  <!-- Legend -->
+  <rect x="34" y="518" width="1032" height="34" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="7"/>
+  <rect x="50" y="528" width="18" height="14" class="fixed-bar"/>
+  <text x="75" y="539" class="green">剛性地面 / 鉸支座</text>
+  <line x1="215" y1="535" x2="250" y2="535" stroke="#d92d20" stroke-width="3" marker-end="url(#arr-red)"/>
+  <text x="258" y="539" class="red">初始衝擊速度 v_z / 落高</text>
+  <circle cx="445" cy="535" r="6" fill="#fef3c7" stroke="#dc6803" stroke-width="2"/>
+  <text x="458" y="539" class="orange">集中質量 (*MASS)</text>
+  <line x1="600" y1="535" x2="635" y2="535" stroke="#6938ef" stroke-width="3" stroke-dasharray="5 3"/>
+  <text x="643" y="539" class="purple">1D 避震彈簧阻尼連接件</text>
+  <circle cx="835" cy="535" r="5" fill="#0f5cc0"/>
+  <text x="848" y="539" class="blue">電池質量／地面反力</text>
+</svg>

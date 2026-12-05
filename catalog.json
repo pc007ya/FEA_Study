@@ -78,6 +78,17 @@
       "mainPage": "fork/README.md",
       "projects": [],
       "comparisons": []
+    },
+    {
+      "id": "full-bike-impact",
+      "name": "Full-Bike Impact",
+      "labelZh": "整車落下與衝擊",
+      "standard": "E-MTB Drop Test / ISO 4210-6 4.2",
+      "status": "ready",
+      "summary": "整車跳躍落地（h = 0.6–1.5 m, v = 3.43–5.42 m/s）與 ISO 4210-6 4.2 落下衝擊（30/10/50 kg @ 200 mm）；含 1D 避震連接件、集中質量與 CalculiX / OpenRadioss 規範。",
+      "mainPage": "full-bike-impact/README.md",
+      "projects": [],
+      "comparisons": []
     }
   ]
 }

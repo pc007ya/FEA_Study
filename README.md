@@ -27,9 +27,12 @@ FEA_Study/
 ├── seatpost/                          # 座管（Seatpost）
 │   ├── README.md                      # 座管 FEA 邊界條件、示意圖、施力點與力量主頁
 │   └── images/seatpost_bc_loads.svg
-└── fork/                              # 前叉（Fork）
-    ├── README.md                      # 前叉 FEA 邊界條件、示意圖、施力點與力量主頁
-    └── images/fork_bc_loads.svg
+├── fork/                              # 前叉（Fork）
+│   ├── README.md                      # 前叉 FEA 邊界條件、示意圖、施力點與力量主頁
+│   └── images/fork_bc_loads.svg
+└── full-bike-impact/                  # 整車落下與跳躍衝擊（Full-Bike Impact）
+    ├── README.md                      # 整車衝擊 FEA 邊界條件、示意圖、配重與初速度主頁
+    └── images/full_bike_impact_bc_loads.svg
 ```
 
 ## GitHub Pages 網頁導覽
@@ -46,6 +49,7 @@ FEA_Study/
 | 電輔車車架（FRAME EBIKE） | [frame-ebike/README.md](./frame-ebike/README.md) | ISO 4210-6:2023 / EN 15194 | 待建置首個專案 |
 | 座管（Seatpost） | [seatpost/README.md](./seatpost/README.md) | ISO 4210-9:2023 | 待建置首個專案 |
 | 前叉（Fork） | [fork/README.md](./fork/README.md) | ISO 4210-6:2023 | 待建置首個專案 |
+| 整車落下與衝擊（Full-Bike Impact） | [full-bike-impact/README.md](./full-bike-impact/README.md) | E-MTB Drop Test / ISO 4210-6 4.2 | 待建置首個專案 |
 
 ## 通用求解環境與常用材料參數
 
