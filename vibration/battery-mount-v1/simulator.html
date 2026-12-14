@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibrationMC_1241 電池震動互動視覺化分析（可調 Hz / Cycle）</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --surface: #edf2f8;
+      --border: #d5dfeb;
+      --text: #15202b;
+      --muted: #526375;
+      --accent: #0f5cc0;
+      --red: #d92d20;
+      --orange: #d97706;
+      --green: #0f7a43;
+      --purple: #6938ef;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header h1 { margin: 0; font-size: 20px; }
+    .header p { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+    .mode-switch { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mode-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: var(--sans);
+    }
+    .mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+    .ctrl-group { display: flex; flex-direction: column; gap: 6px; }
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .ctrl-val { font-family: var(--mono); color: var(--accent); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .quick-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .qbtn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-family: var(--mono);
+      cursor: pointer;
+    }
+    .qbtn:hover { border-color: var(--accent); color: var(--accent); }
+    .play-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      border-top: 3px solid var(--accent);
+    }
+    .kpi.red { border-top-color: var(--red); }
+    .kpi.orange { border-top-color: var(--orange); }
+    .kpi.purple { border-top-color: var(--purple); }
+    .kpi-title { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .kpi-main { font-size: 20px; font-weight: 700; font-family: var(--mono); margin: 4px 0 2px; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+
+    .viz-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .panel-title { font-size: 14px; font-weight: 700; }
+    .panel-note { font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+    canvas {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+      background: #fbfdff;
+      border: 1px solid #e4ebf3;
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    @media (max-width: 960px) {
+      .viz-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <h1>VibrationMC_1241 電池震動視覺化分析（可即時調整 Hz / Cycle）</h1>
+        <p>依 VibrationMC_1241.stp 實測座標（mm）｜後軸旋轉樞軸 (844, 276)｜前叉轉軸 (321, 256.5)｜Bosch PT 800（3.8 kg，質心於電池中心）</p>
+      </div>
+      <div class="mode-switch">
+        <button class="mode-btn active" id="btnUpper">上開電池（DummyFramePad 上方單組）</button>
+        <button class="mode-btn" id="btnLower">下開電池（DummyFramePad 下方單組）</button>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>激振頻率 (Hz)</span><span class="ctrl-val" id="valHz">10.0 Hz</span></div>
+        <input type="range" id="slHz" min="1" max="30" step="0.5" value="10" />
+        <div class="quick-row">
+          <button class="qbtn" data-hz="5">5 Hz</button>
+          <button class="qbtn" data-hz="10">10 Hz</button>
+          <button class="qbtn" data-hz="15">15 Hz</button>
+          <button class="qbtn" data-hz="20">20 Hz</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>顯示週期數 (Cycles)</span><span class="ctrl-val" id="valCyc">3 Cycles (300 ms)</span></div>
+        <input type="range" id="slCyc" min="1" max="10" step="1" value="3" />
+        <div class="quick-row">
+          <button class="qbtn" data-cyc="1">1 cyc</button>
+          <button class="qbtn" data-cyc="3">3 cyc</button>
+          <button class="qbtn" data-cyc="5">5 cyc</button>
+          <button class="qbtn" data-cyc="10">10 cyc</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>前端垂直振幅 (±mm)</span><span class="ctrl-val" id="valAmp">±15.0 mm</span></div>
+        <input type="range" id="slAmp" min="5" max="30" step="1" value="15" />
+        <div class="quick-row">
+          <button class="qbtn" data-amp="10">±10 mm</button>
+          <button class="qbtn" data-amp="15">±15 mm</button>
+          <button class="qbtn" data-amp="20">±20 mm</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>動畫控制與變形誇大倍率</span><span class="ctrl-val" id="valMag">3× 顯示</span></div>
+        <div class="play-bar">
+          <button class="mode-btn active" id="btnPlay" style="padding:6px 12px;font-size:12.5px;">⏸ 暫停</button>
+          <button class="qbtn" id="btnSlow">慢動作 0.08×</button>
+          <button class="qbtn" id="btnMag1">1× 真實</button>
+          <button class="qbtn" id="btnMag3">3× 誇大</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-title">前端激振輸入（前叉轉軸）</div>
+        <div class="kpi-main" id="kpiIn">6.04 G</div>
+        <div class="kpi-sub" id="kpiInSub">±15.0 mm @ 10.0 Hz｜擺角 ±1.643°</div>
+      </div>
+      <div class="kpi red">
+        <div class="kpi-title" id="kpiATitle">測點 A｜上方・上端 MOUNT_LOWER</div>
+        <div class="kpi-main" id="kpiA">±14.77 mm｜5.95 G</div>
+        <div class="kpi-sub" id="kpiASub">ΔX ±13.82 / ΔZ ±5.20 mm｜928 mm/s</div>
+      </div>
+      <div class="kpi orange">
+        <div class="kpi-title" id="kpiBTitle">測點 B｜上方・下端 MOUNT_LOWER</div>
+        <div class="kpi-main" id="kpiB">±3.52 mm｜1.42 G</div>
+        <div class="kpi-sub" id="kpiBSub">ΔX ±3.49 / ΔZ ±0.38 mm｜221 mm/s</div>
+      </div>
+      <div class="kpi purple">
+        <div class="kpi-title">Bosch PT 800（3.8 kg）質心慣性力</div>
+        <div class="kpi-main" id="kpiCG">4.01 G｜149.4 N</div>
+        <div class="kpi-sub" id="kpiCGSub">含 1G 重力上限 186.7 N｜10萬次耗時 2.78 hr</div>
+      </div>
+    </section>
+
+    <section class="viz-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">1. 震動機台實測機構聯動動畫（X-Z 側視）</span>
+          <span class="panel-note" id="animReadout">t = 0.0 ms | θ = +0.00°</span>
+        </div>
+        <canvas id="cvRig" height="390"></canvas>
+        <div class="legend-row">
+          <span><i class="dot" style="background:#0f7a43"></i>後軸旋轉樞軸 (844, 276)</span>
+          <span><i class="dot" style="background:#0f5cc0"></i>前叉轉軸 (321, 256.5)</span>
+          <span><i class="dot" style="background:#d92d20"></i>上端 MOUNT_LOWER</span>
+          <span><i class="dot" style="background:#d97706"></i>下端 MOUNT_LOWER</span>
+          <span><i class="dot" style="background:#6938ef"></i>Bosch PT 800 質心 (3.8 kg)</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">2. 時域位移波形（ΔX 水平 / ΔZ 垂直 vs Cycle）</span>
+          <span class="panel-note" id="dispNote">單位：mm</span>
+        </div>
+        <canvas id="cvDisp" height="390"></canvas>
+        <div class="legend-row">
+          <span><i class="dot" style="background:#d92d20"></i>上端 ΔX (水平)</span>
+          <span><i class="dot" style="background:#f97316"></i>上端 ΔZ (垂直)</span>
+          <span><i class="dot" style="background:#0f5cc0"></i>下端 ΔX (水平)</span>
+          <span><i class="dot" style="background:#10b981"></i>下端 ΔZ (垂直)</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">3. 時域加速度（G）與 3.8 kg 電池慣性力（N）</span>
+          <span class="panel-note" id="accNote">合成峰值加速度</span>
+        </div>
+        <canvas id="cvAcc" height="300"></canvas>
+        <div class="legend-row">
+          <span><i class="dot" style="background:#d92d20"></i>上端合成加速度 (G)</span>
+          <span><i class="dot" style="background:#d97706"></i>下端合成加速度 (G)</span>
+          <span><i class="dot" style="background:#6938ef"></i>電池質心加速度 (G)</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">4. 頻率掃描曲線（1–30 Hz：G 值隨 f² 放大）與諧波分布</span>
+          <span class="panel-note" id="freqNote">主頻 10 Hz + 2× 圓弧諧波 20 Hz</span>
+        </div>
+        <canvas id="cvFreq" height="300"></canvas>
+        <div class="legend-row">
+          <span><i class="dot" style="background:#d92d20"></i>上端峰值 G(f)</span>
+          <span><i class="dot" style="background:#6938ef"></i>電池質心 G(f)</span>
+          <span><i class="dot" style="background:#d97706"></i>下端峰值 G(f)</span>
+          <span><i class="dot" style="background:#0f5cc0"></i>目前設定頻率標記</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      // Exact STEP-measured coordinates (mm) from VibrationMC_1241.stp
+      const G_ACC = 9806.65; // mm/s^2
+      const M_BATT = 3.8;    // kg (Bosch PowerTube 800)
+      const P_REAR = { x: 844.0, z: 276.0 };
+      const P_FORK = { x: 321.0, z: 256.5 };
+      const P_HT   = { x: 525.0, z: 771.0 };
+
+      const CONFIGS = {
+        upper: {
+          name: '上開電池（DummyFramePad 上方單組）',
+          topName: '測點 A｜上方・上端 MOUNT_LOWER',
+          botName: '測點 B｜上方・下端 MOUNT_LOWER',
+          top: { x: 662.80, z: 757.75 },
+          bot: { x: 830.67, z: 397.76 },
+          cg:  { x: 788.00, z: 618.30 },
+        },
+        lower: {
+          name: '下開電池（DummyFramePad 下方單組）',
+          topName: '測點 C｜下方・上端 MOUNT_LOWER',
+          botName: '測點 D｜下方・下端 MOUNT_LOWER',
+          top: { x: 604.95, z: 683.48 },
+          bot: { x: 772.81, z: 323.50 },
+          cg:  { x: 644.80, z: 463.00 },
+        }
+      };
+
+      const dxF = P_FORK.x - P_REAR.x;
+      const dzF = P_FORK.z - P_REAR.z;
+      const R_FORK = Math.hypot(dxF, dzF);
+      const PHI0 = Math.atan2(dzF, dxF);
+
+      const st = {
+        mode: 'upper',
+        hz: 10.0,
+        cycles: 3,
+        amp: 15.0,
+        playing: true,
+        slowScale: 0.08,
+        mag: 3.0,
+        phase: 0, // cycles elapsed
+        lastTs: null,
+      };
+
+      function kinematicsAt(tSec, hz, amp) {
+        const w = 2 * Math.PI * hz;
+        const zIn = amp * Math.sin(w * tSec);
+        const zDot = amp * w * Math.cos(w * tSec);
+        const zDDot = -amp * w * w * Math.sin(w * tSec);
+
+        const zRel = dzF + zIn;
+        const xRel = -Math.sqrt(Math.max(1e-6, R_FORK * R_FORK - zRel * zRel));
+        let dphi = Math.atan2(zRel, xRel) - PHI0;
+        while (dphi > Math.PI) dphi -= 2 * Math.PI;
+        while (dphi < -Math.PI) dphi += 2 * Math.PI;
+
+        const phiDot = zDot / xRel;
+        const phiDDot = (zDDot + zRel * phiDot * phiDot) / xRel;
+        return { zIn, xFork: P_REAR.x + xRel, zFork: P_REAR.z + zRel, dphi, phiDot, phiDDot };
+      }
+
+      function pointState(pt, kin) {
+        const rx0 = pt.x - P_REAR.x;
+        const rz0 = pt.z - P_REAR.z;
+        const cd = Math.cos(kin.dphi), sd = Math.sin(kin.dphi);
+        const rx = rx0 * cd - rz0 * sd;
+        const rz = rx0 * sd + rz0 * cd;
+        const ux = rx - rx0, uz = rz - rz0;
+        const vx = -rz * kin.phiDot, vz = rx * kin.phiDot;
+        const ax = -rz * kin.phiDDot - rx * kin.phiDot * kin.phiDot;
+        const az =  rx * kin.phiDDot - rz * kin.phiDot * kin.phiDot;
+        return {
+          x: P_REAR.x + rx, z: P_REAR.z + rz,
+          ux, uz, ur: Math.hypot(ux, uz),
+          v: Math.hypot(vx, vz),
+          axG: ax / G_ACC, azG: az / G_ACC, aG: Math.hypot(ax, az) / G_ACC
+        };
+      }
+
+      function computePeakMetrics(cfg, hz, amp) {
+        const N = 256;
+        const T = 1.0 / hz;
+        const pts = { top: cfg.top, bot: cfg.bot, cg: cfg.cg };
+        const res = {};
+        let maxDphi = 0;
+        for (const k of Object.keys(pts)) {
+          let maxUx = 0, maxUz = 0, maxUr = 0, maxV = 0, maxAG = 0, maxAxG = 0, maxAzG = 0;
+          for (let i = 0; i < N; i++) {
+            const kin = kinematicsAt((i / N) * T, hz, amp);
+            if (Math.abs(kin.dphi) > maxDphi) maxDphi = Math.abs(kin.dphi);
+            const ps = pointState(pts[k], kin);
+            maxUx = Math.max(maxUx, Math.abs(ps.ux));
+            maxUz = Math.max(maxUz, Math.abs(ps.uz));
+            maxUr = Math.max(maxUr, ps.ur);
+            maxV  = Math.max(maxV, ps.v);
+            maxAxG = Math.max(maxAxG, Math.abs(ps.axG));
+            maxAzG = Math.max(maxAzG, Math.abs(ps.azG));
+            maxAG = Math.max(maxAG, ps.aG);
+          }
+          res[k] = { maxUx, maxUz, maxUr, maxV, maxAxG, maxAzG, maxAG };
+        }
+        const inG = amp * Math.pow(2 * Math.PI * hz, 2) / G_ACC;
+        return { ...res, inG, maxDeg: maxDphi * 180 / Math.PI };
+      }
+
+      function setupCanvas(cv) {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = cv.getBoundingClientRect();
+        const w = Math.max(300, Math.round(rect.width));
+        const h = parseInt(cv.getAttribute('height'), 10);
+        if (cv.width !== w * dpr || cv.height !== h * dpr) {
+          cv.width = w * dpr;
+          cv.height = h * dpr;
+        }
+        const ctx = cv.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawRig(kinNow) {
+        const { ctx, w, h } = setupCanvas(document.getElementById('cvRig'));
+        ctx.clearRect(0, 0, w, h);
+        const cfg = CONFIGS[st.mode];
+
+        // Scale CAD X[220..940], Z[140..880] into canvas
+        const padL = 42, padR = 28, padT = 26, padB = 38;
+        const sx = (w - padL - padR) / 720;
+        const sy = (h - padT - padB) / 740;
+        const sc = Math.min(sx, sy);
+        const ox = padL + (w - padL - padR - 720 * sc) / 2;
+        const oy = h - padB - (h - padT - padB - 740 * sc) / 2;
+        const toC = (x, z) => [ox + (x - 220) * sc, oy - (z - 140) * sc];
+
+        // Light grid
+        ctx.strokeStyle = '#eef3f9';
+        ctx.lineWidth = 1;
+        for (let gx = 250; gx <= 900; gx += 100) {
+          const [cx] = toC(gx, 140);
+          ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, h - padB); ctx.stroke();
+        }
+        for (let gz = 200; gz <= 850; gz += 100) {
+          const [, cy] = toC(220, gz);
+          ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(w - padR, cy); ctx.stroke();
+        }
+
+        // Exaggerated display angle for clarity
+        const kinVis = {
+          ...kinNow,
+          dphi: kinNow.dphi * st.mag,
+          zIn: kinNow.zIn * st.mag,
+        };
+        const rotPt = (pt) => {
+          const rx0 = pt.x - P_REAR.x, rz0 = pt.z - P_REAR.z;
+          const cd = Math.cos(kinVis.dphi), sd = Math.sin(kinVis.dphi);
+          return { x: P_REAR.x + rx0 * cd - rz0 * sd, z: P_REAR.z + rx0 * sd + rz0 * cd };
+        };
+
+        const pForkNow = rotPt(P_FORK);
+        const pHtNow   = rotPt(P_HT);
+        const pTopNow  = rotPt(cfg.top);
+        const pBotNow  = rotPt(cfg.bot);
+        const pCgNow   = rotPt(cfg.cg);
+
+        // Draw static ghost outline (neutral pose)
+        ctx.save();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 2;
+        const [rx, ry] = toC(P_REAR.x, P_REAR.z);
+        const [fx0, fy0] = toC(P_FORK.x, P_FORK.z);
+        const [hx0, hy0] = toC(P_HT.x, P_HT.z);
+        ctx.beginPath(); ctx.moveTo(fx0, fy0); ctx.lineTo(hx0, hy0); ctx.lineTo(rx, ry); ctx.stroke();
+        ctx.restore();
+
+        // Linear rail + shaker base under front fork
+        const [fx, fy] = toC(pForkNow.x, pForkNow.z);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(fx0 - 38, fy + 10, 76, 10);
+        ctx.strokeRect(fx0 - 38, fy + 10, 76, 10);
+
+        // Shaker vertical piston
+        ctx.strokeStyle = '#d92d20';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(fx0, h - padB); ctx.lineTo(fx0, fy + 20); ctx.stroke();
+
+        // Rigid Head Tube + DummyFork + DummyFramePad_V1
+        const [hx, hy] = toC(pHtNow.x, pHtNow.z);
+        const [tx, ty] = toC(pTopNow.x, pTopNow.z);
+        const [bx, by] = toC(pBotNow.x, pBotNow.z);
+        const [cgx, cgy] = toC(pCgNow.x, pCgNow.z);
+
+        // DummyFork
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(hx, hy); ctx.stroke();
+
+        // DummyFramePad_V1
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 14;
+        ctx.beginPath(); ctx.moveTo(hx + 8, hy + 8); ctx.lineTo(rx, ry); ctx.stroke();
+        ctx.strokeStyle = '#dce6f2';
+        ctx.lineWidth = 9;
+        ctx.beginPath(); ctx.moveTo(hx + 8, hy + 8); ctx.lineTo(rx, ry); ctx.stroke();
+
+        // Rigid Virtual Head Tube block
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 13;
+        ctx.beginPath(); ctx.moveTo(hx - 10, hy - 18); ctx.lineTo(hx + 10, hy + 18); ctx.stroke();
+
+        // Active Single Battery (Bosch PT 800, 3.8 kg)
+        ctx.strokeStyle = 'rgba(105, 56, 239, 0.30)';
+        ctx.lineWidth = 18;
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(bx, by); ctx.stroke();
+        ctx.strokeStyle = '#6938ef';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(bx, by); ctx.stroke();
+
+        // Draw arc trajectories for Top & Bot mounts
+        for (const [pt, col] of [[cfg.top, '#d92d20'], [cfg.bot, '#d97706']]) {
+          const r = Math.hypot(pt.x - P_REAR.x, pt.z - P_REAR.z);
+          const a0 = Math.atan2(pt.z - P_REAR.z, pt.x - P_REAR.x);
+          const maxAng = Math.asin(st.amp / R_FORK) * st.mag;
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let i = -16; i <= 16; i++) {
+            const a = a0 + (i / 16) * maxAng;
+            const [ax, ay] = toC(P_REAR.x + r * Math.cos(a), P_REAR.z + r * Math.sin(a));
+            if (i === -16) ctx.moveTo(ax, ay); else ctx.lineTo(ax, ay);
+          }
+          ctx.stroke();
+        }
+
+        // Fixed rear axle pin symbol
+        ctx.fillStyle = '#0f7a43';
+        ctx.beginPath(); ctx.arc(rx, ry, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#0f7a43';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(rx, ry + 7); ctx.lineTo(rx - 13, ry + 26); ctx.lineTo(rx + 13, ry + 26); ctx.closePath(); ctx.stroke();
+
+        // Key dots
+        const dot = (x, y, col, r=6) => {
+          ctx.fillStyle = col;
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+        };
+        dot(fx, fy, '#0f5cc0', 6);
+        dot(tx, ty, '#d92d20', 7);
+        dot(bx, by, '#d97706', 7);
+        dot(cgx, cgy, '#6938ef', 6);
+
+        // Labels
+        ctx.font = '600 11.5px "Noto Sans TC", sans-serif';
+        ctx.fillStyle = '#d92d20';
+        ctx.fillText('上端 MOUNT_LOWER', tx + 10, ty - 6);
+        ctx.fillStyle = '#d97706';
+        ctx.fillText('下端 MOUNT_LOWER', bx - 122, by + 18);
+        ctx.fillStyle = '#6938ef';
+        ctx.fillText('PT 800 質心 (3.8kg)', cgx + 10, cgy + 4);
+        ctx.fillStyle = '#0f7a43';
+        ctx.fillText('後軸樞軸', rx - 24, ry + 42);
+        ctx.fillStyle = '#0f5cc0';
+        ctx.fillText(`前端 ±${st.amp}mm`, fx - 32, fy - 12);
+      }
+
+      function drawWaveChart(cvId, seriesList, yLabel, cursorFrac) {
+        const { ctx, w, h } = setupCanvas(document.getElementById(cvId));
+        ctx.clearRect(0, 0, w, h);
+        const padL = 52, padR = 16, padT = 18, padB = 34;
+        const pw = w - padL - padR, ph = h - padT - padB;
+
+        let yMax = 0.01;
+        for (const s of seriesList) {
+          for (const v of s.data) yMax = Math.max(yMax, Math.abs(v));
+        }
+        yMax *= 1.15;
+
+        // Horizontal grid & Y labels
+        ctx.strokeStyle = '#e6edf5';
+        ctx.lineWidth = 1;
+        ctx.font = '11px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#64748b';
+        const isSigned = seriesList.some((s) => s.data.some((v) => v < -1e-6));
+        const yMin = isSigned ? -yMax : 0;
+
+        for (let i = 0; i <= 4; i++) {
+          const frac = i / 4;
+          const val = yMax - frac * (yMax - yMin);
+          const y = padT + frac * ph;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+          ctx.fillText(val.toFixed(val >= 10 ? 1 : 2), 6, y + 4);
+        }
+
+        // Vertical cycle grid
+        for (let c = 0; c <= st.cycles; c++) {
+          const x = padL + (c / st.cycles) * pw;
+          ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, h - padB); ctx.stroke();
+          ctx.fillText(`${c}c`, x - 6, h - 14);
+        }
+        ctx.fillText(yLabel, padL, 12);
+
+        // Zero axis if signed
+        if (isSigned) {
+          const y0 = padT + (yMax / (yMax - yMin)) * ph;
+          ctx.strokeStyle = '#94a3b8';
+          ctx.beginPath(); ctx.moveTo(padL, y0); ctx.lineTo(w - padR, y0); ctx.stroke();
+        }
+
+        // Plot series
+        for (const s of seriesList) {
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = s.width || 2.2;
+          ctx.setLineDash(s.dash || []);
+          ctx.beginPath();
+          const n = s.data.length;
+          for (let i = 0; i < n; i++) {
+            const x = padL + (i / (n - 1)) * pw;
+            const y = padT + ((yMax - s.data[i]) / (yMax - yMin)) * ph;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        // Live cursor line
+        const cx = padL + (cursorFrac % 1) * pw;
+        ctx.strokeStyle = 'rgba(15, 92, 192, 0.65)';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, h - padB); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      function drawFreqSweep() {
+        const { ctx, w, h } = setupCanvas(document.getElementById('cvFreq'));
+        ctx.clearRect(0, 0, w, h);
+        const cfg = CONFIGS[st.mode];
+        const padL = 52, padR = 16, padT = 18, padB = 34;
+        const pw = w - padL - padR, ph = h - padT - padB;
+
+        const freqs = [];
+        const gTop = [], gCg = [], gBot = [];
+        for (let f = 1; f <= 30; f += 1) {
+          freqs.push(f);
+          const m = computePeakMetrics(cfg, f, st.amp);
+          gTop.push(m.top.maxAG);
+          gCg.push(m.cg.maxAG);
+          gBot.push(m.bot.maxAG);
+        }
+        const yMax = Math.max(...gTop) * 1.12;
+
+        ctx.strokeStyle = '#e6edf5';
+        ctx.lineWidth = 1;
+        ctx.font = '11px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#64748b';
+        for (let i = 0; i <= 4; i++) {
+          const val = yMax * (1 - i / 4);
+          const y = padT + (i / 4) * ph;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+          ctx.fillText(val.toFixed(1) + 'G', 4, y + 4);
+        }
+        for (let f = 5; f <= 30; f += 5) {
+          const x = padL + ((f - 1) / 29) * pw;
+          ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, h - padB); ctx.stroke();
+          ctx.fillText(`${f}Hz`, x - 12, h - 14);
+        }
+
+        const plot = (arr, col) => {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          arr.forEach((v, i) => {
+            const x = padL + (i / (arr.length - 1)) * pw;
+            const y = padT + (1 - v / yMax) * ph;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        };
+        plot(gTop, '#d92d20');
+        plot(gCg, '#6938ef');
+        plot(gBot, '#d97706');
+
+        // Current Hz marker line
+        const curX = padL + ((st.hz - 1) / 29) * pw;
+        ctx.strokeStyle = '#0f5cc0';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 3]);
+        ctx.beginPath(); ctx.moveTo(curX, padT); ctx.lineTo(curX, h - padB); ctx.stroke();
+        ctx.setLineDash([]);
+
+        const curM = computePeakMetrics(cfg, st.hz, st.amp);
+        const curY = padT + (1 - curM.top.maxAG / yMax) * ph;
+        ctx.fillStyle = '#0f5cc0';
+        ctx.beginPath(); ctx.arc(curX, curY, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f5cc0';
+        ctx.font = 'bold 11.5px "JetBrains Mono", monospace';
+        ctx.fillText(`${st.hz.toFixed(1)}Hz: ${curM.top.maxAG.toFixed(2)}G`, Math.min(curX + 6, w - 125), Math.max(curY - 8, padT + 14));
+      }
+
+      let cachedWaves = null;
+      function rebuildStaticCharts() {
+        const cfg = CONFIGS[st.mode];
+        const m = computePeakMetrics(cfg, st.hz, st.amp);
+        const totalMs = (st.cycles / st.hz) * 1000;
+        const hrs100k = (100000 / st.hz) / 3600;
+
+        document.getElementById('valHz').textContent = `${st.hz.toFixed(1)} Hz`;
+        document.getElementById('valCyc').textContent = `${st.cycles} Cycles (${totalMs.toFixed(0)} ms)`;
+        document.getElementById('valAmp').textContent = `±${st.amp.toFixed(1)} mm`;
+        document.getElementById('valMag').textContent = `${st.mag}× 顯示`;
+
+        document.getElementById('kpiIn').textContent = `${m.inG.toFixed(2)} G`;
+        document.getElementById('kpiInSub').textContent = `±${st.amp.toFixed(1)} mm @ ${st.hz.toFixed(1)} Hz｜擺角 ±${m.maxDeg.toFixed(3)}°`;
+
+        document.getElementById('kpiATitle').textContent = cfg.topName;
+        document.getElementById('kpiA').textContent = `±${m.top.maxUr.toFixed(2)} mm｜${m.top.maxAG.toFixed(2)} G`;
+        document.getElementById('kpiASub').textContent = `ΔX ±${m.top.maxUx.toFixed(2)} / ΔZ ±${m.top.maxUz.toFixed(2)} mm｜${m.top.maxV.toFixed(0)} mm/s`;
+
+        document.getElementById('kpiBTitle').textContent = cfg.botName;
+        document.getElementById('kpiB').textContent = `±${m.bot.maxUr.toFixed(2)} mm｜${m.bot.maxAG.toFixed(2)} G`;
+        document.getElementById('kpiBSub').textContent = `ΔX ±${m.bot.maxUx.toFixed(2)} / ΔZ ±${m.bot.maxUz.toFixed(2)} mm｜${m.bot.maxV.toFixed(0)} mm/s`;
+
+        const fDyn = M_BATT * m.cg.maxAG * 9.80665;
+        const fTot = fDyn + M_BATT * 9.80665;
+        document.getElementById('kpiCG').textContent = `${m.cg.maxAG.toFixed(2)} G｜${fDyn.toFixed(1)} N`;
+        document.getElementById('kpiCGSub').textContent = `含 1G 重力上限 ${fTot.toFixed(1)} N｜10萬次耗時 ${hrs100k.toFixed(2)} hr`;
+
+        document.getElementById('freqNote').textContent = `主頻 ${st.hz.toFixed(1)} Hz + 2× 圓弧諧波 ${(st.hz*2).toFixed(1)} Hz`;
+
+        // Precompute waveform arrays across st.cycles
+        const N = 260;
+        const topX = [], topZ = [], botX = [], botZ = [];
+        const accTop = [], accBot = [], accCg = [];
+        for (let i = 0; i < N; i++) {
+          const t = (i / (N - 1)) * (st.cycles / st.hz);
+          const kin = kinematicsAt(t, st.hz, st.amp);
+          const pT = pointState(cfg.top, kin);
+          const pB = pointState(cfg.bot, kin);
+          const pC = pointState(cfg.cg, kin);
+          topX.push(pT.ux); topZ.push(pT.uz);
+          botX.push(pB.ux); botZ.push(pB.uz);
+          accTop.push(pT.aG); accBot.push(pB.aG); accCg.push(pC.aG);
+        }
+        cachedWaves = {
+          disp: [
+            { data: topX, color: '#d92d20', width: 2.4 },
+            { data: topZ, color: '#f97316', width: 1.8, dash: [5, 3] },
+            { data: botX, color: '#0f5cc0', width: 2.2 },
+            { data: botZ, color: '#10b981', width: 1.6, dash: [4, 3] },
+          ],
+          acc: [
+            { data: accTop, color: '#d92d20', width: 2.4 },
+            { data: accCg,  color: '#6938ef', width: 2.2 },
+            { data: accBot, color: '#d97706', width: 2.0 },
+          ]
+        };
+        drawFreqSweep();
+      }
+
+      function tick(ts) {
+        if (st.lastTs === null) st.lastTs = ts;
+        const dt = Math.min(0.05, (ts - st.lastTs) / 1000);
+        st.lastTs = ts;
+        if (st.playing) {
+          st.phase += dt * st.hz * st.slowScale;
+        }
+        const tSec = (st.phase % st.cycles) / st.hz;
+        const kinNow = kinematicsAt(tSec, st.hz, st.amp);
+        const deg = kinNow.dphi * 180 / Math.PI;
+        document.getElementById('animReadout').textContent =
+          `t = ${(tSec * 1000).toFixed(1)} ms | θ = ${deg >= 0 ? '+' : ''}${deg.toFixed(2)}° | Z_in = ${kinNow.zIn >= 0 ? '+' : ''}${kinNow.zIn.toFixed(1)} mm`;
+
+        drawRig(kinNow);
+        if (cachedWaves) {
+          const frac = (st.phase % st.cycles) / st.cycles;
+          drawWaveChart('cvDisp', cachedWaves.disp, '位移 (mm)', frac);
+          drawWaveChart('cvAcc', cachedWaves.acc, '加速度 (G)', frac);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // Bindings
+      document.getElementById('btnUpper').addEventListener('click', () => {
+        st.mode = 'upper';
+        document.getElementById('btnUpper').classList.add('active');
+        document.getElementById('btnLower').classList.remove('active');
+        rebuildStaticCharts();
+      });
+      document.getElementById('btnLower').addEventListener('click', () => {
+        st.mode = 'lower';
+        document.getElementById('btnLower').classList.add('active');
+        document.getElementById('btnUpper').classList.remove('active');
+        rebuildStaticCharts();
+      });
+      document.getElementById('slHz').addEventListener('input', (e) => { st.hz = parseFloat(e.target.value); rebuildStaticCharts(); });
+      document.getElementById('slCyc').addEventListener('input', (e) => { st.cycles = parseInt(e.target.value, 10); rebuildStaticCharts(); });
+      document.getElementById('slAmp').addEventListener('input', (e) => { st.amp = parseFloat(e.target.value); rebuildStaticCharts(); });
+
+      document.querySelectorAll('[data-hz]').forEach((b) => b.addEventListener('click', () => {
+        st.hz = parseFloat(b.dataset.hz);
+        document.getElementById('slHz').value = st.hz;
+        rebuildStaticCharts();
+      }));
+      document.querySelectorAll('[data-cyc]').forEach((b) => b.addEventListener('click', () => {
+        st.cycles = parseInt(b.dataset.cyc, 10);
+        document.getElementById('slCyc').value = st.cycles;
+        rebuildStaticCharts();
+      }));
+      document.querySelectorAll('[data-amp]').forEach((b) => b.addEventListener('click', () => {
+        st.amp = parseFloat(b.dataset.amp);
+        document.getElementById('slAmp').value = st.amp;
+        rebuildStaticCharts();
+      }));
+
+      document.getElementById('btnPlay').addEventListener('click', (e) => {
+        st.playing = !st.playing;
+        e.target.textContent = st.playing ? '⏸ 暫停' : '▶ 播放';
+        e.target.classList.toggle('active', st.playing);
+      });
+      document.getElementById('btnSlow').addEventListener('click', (e) => {
+        st.slowScale = st.slowScale === 0.08 ? 0.25 : 0.08;
+        e.target.textContent = `慢動作 ${st.slowScale}×`;
+      });
+      document.getElementById('btnMag1').addEventListener('click', () => { st.mag = 1.0; rebuildStaticCharts(); });
+      document.getElementById('btnMag3').addEventListener('click', () => { st.mag = 3.0; rebuildStaticCharts(); });
+
+      window.addEventListener('resize', rebuildStaticCharts);
+      rebuildStaticCharts();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e8eef5" stroke-width="1"/>
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#137a47" stroke-width="2"/>
+    </pattern>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d92d20"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc6803"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f5cc0"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    .title { font-size: 20px; font-weight: 700; fill: #16202a; }
+    .subtitle { font-size: 13px; fill: #526071; }
+    .lbl-bold { font-size: 13px; font-weight: 700; fill: #16202a; }
+    .lbl { font-size: 12px; fill: #334155; }
+    .lbl-sm { font-size: 11px; fill: #475569; }
+    .red { fill: #b42318; font-weight: 700; font-size: 12.5px; }
+    .orange { fill: #b54708; font-weight: 700; font-size: 12.5px; }
+    .green { fill: #0e6037; font-weight: 700; font-size: 12px; }
+    .blue { fill: #0f5cc0; font-weight: 700; font-size: 12.5px; }
+    .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }
+    .fixed-bar { fill: url(#hatch); stroke: #137a47; stroke-width: 2; }
+  </style>
+
+  <rect width="1100" height="580" fill="#f8fafc"/>
+  <rect x="16" y="16" width="1068" height="548" fill="url(#grid)" stroke="#cbd5e1" stroke-width="1.5" rx="12"/>
+  <rect x="16" y="16" width="1068" height="64" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="12"/>
+  <text x="36" y="45" class="title">VibrationMC_1241 電池震動機台｜實測幾何邊界條件與測點示意圖</text>
+  <text x="36" y="66" class="subtitle">依 VibrationMC_1241.stp 實測座標（mm）｜前端垂直 ±15 mm @ 10 Hz + X 向直線導軌 + 後軸旋轉樞軸 + Bosch PT 800 (3.8 kg)</text>
+
+  <!-- Left Panel: Exact Scale Side View -->
+  <rect x="34" y="96" width="636" height="408" class="box"/>
+  <text x="52" y="122" class="lbl-bold">側視圖（X-Z 實測比例）：後軸固定旋轉、前端 ±15 mm 垂直激振</text>
+
+  <!-- Linear X rail under front fork pivot -->
+  <rect x="109.1" y="414.3" width="116" height="14" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" rx="3"/>
+  <line x1="125.1" y1="421.3" x2="209.1" y2="421.3" stroke="#0f5cc0" stroke-width="2" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <text x="105.1" y="444.3" class="blue">直線導軌（X 向自由滑動）</text>
+
+  <!-- Shaker vertical excitation arrows -->
+  <line x1="167.1" y1="454.3" x2="167.1" y2="500.3" stroke="#d92d20" stroke-width="3.5" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+  <text x="101.1" y="516.3" class="red">前端震動源 ±15 mm @ 10 Hz (6.04 G)</text>
+
+  <!-- DummyFork from P_fork to DummyHT -->
+  <line x1="167.1" y1="392.3" x2="314.0" y2="166.0" stroke="#334155" stroke-width="12" stroke-linecap="round"/>
+  <line x1="167.1" y1="392.3" x2="314.0" y2="166.0" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+  <text x="154.6" y="273.1" class="lbl-bold">虛擬前叉 DummyFork</text>
+
+  <!-- Rigid Virtual Head Tube (DummyHT65 / Dummy_HT60) -->
+  <line x1="296.0" y1="138.0" x2="328.0" y2="194.0" stroke="#1e293b" stroke-width="22" stroke-linecap="round"/>
+  <text x="199.0" y="148.0" class="lbl-bold">剛體虛擬頭管</text>
+  <text x="199.0" y="164.0" class="lbl-sm">(525, 771) mm</text>
+
+  <!-- DummyFramePad_V1 (65 deg beam connecting HT to Rear Axle) -->
+  <line x1="336.0" y1="178.0" x2="543.7" y2="383.8" stroke="#475569" stroke-width="26" stroke-linecap="round"/>
+  <line x1="336.0" y1="178.0" x2="543.7" y2="383.8" stroke="#e2e8f0" stroke-width="18" stroke-linecap="round"/>
+  <text x="416.8" y="286.9" class="lbl-sm" transform="rotate(52 428.8 274.9)">DummyFramePad_V1 (65°)</text>
+
+  <!-- Upper Battery Box (Active: Bosch PT 800, 3.8 kg) -->
+  <line x1="413.2" y1="171.8" x2="534.1" y2="330.2" stroke="#dc6803" stroke-width="14" stroke-opacity="0.35" stroke-linecap="round"/>
+  <circle cx="413.2" cy="171.8" r="7" fill="#d92d20"/>
+  <circle cx="534.1" cy="330.2" r="7" fill="#dc6803"/>
+  <circle cx="503.4" cy="233.1" r="6" fill="#0f5cc0"/>
+
+  <!-- Lower Battery Mounts (Alternative single-group config, dashed) -->
+  <line x1="371.6" y1="204.5" x2="492.4" y2="362.9" stroke="#64748b" stroke-width="6" stroke-dasharray="5 3" stroke-opacity="0.5"/>
+  <circle cx="371.6" cy="204.5" r="5" fill="#94a3b8"/>
+  <circle cx="492.4" cy="362.9" r="5" fill="#94a3b8"/>
+
+  <!-- Rear Axle Pivot (Fixed Pin) -->
+  <circle cx="543.7" cy="383.8" r="9" fill="#137a47"/>
+  <polygon points="543.7,392.8 525.7,421.8 561.7,421.8" fill="none" stroke="#137a47" stroke-width="2.5"/>
+  <rect x="515.7" y="421.8" width="56" height="14" class="fixed-bar"/>
+  <text x="465.7" y="453.8" class="green">後軸可旋轉樞軸 (844, 276)</text>
+  <text x="465.7" y="469.8" class="lbl-sm">UX=UY=UZ=0，RY 自由擺動 ±1.64°</text>
+
+  <!-- Front Fork Pivot Circle -->
+  <circle cx="167.1" cy="392.3" r="8" fill="#0f5cc0"/>
+  <text x="102.1" y="376.3" class="blue">前叉轉軸 (321, 256.5)</text>
+
+  <!-- Callouts for Upper Mounts & Battery CG -->
+  <text x="427.2" y="161.8" class="red">測點 A｜上方・上端 MOUNT_LOWER</text>
+  <text x="427.2" y="177.8" class="lbl-sm">(662.8, 757.8)｜r = 514.7 mm</text>
+
+  <text x="517.4" y="229.1" class="blue">Bosch PT 800 質心 (3.8 kg)</text>
+  <text x="517.4" y="245.1" class="lbl-sm">(788.0, 618.3)｜4.01 G / 149.4 N</text>
+
+  <text x="379.1" y="356.2" class="orange">測點 B｜上方・下端 MOUNT_LOWER</text>
+  <text x="379.1" y="372.2" class="lbl-sm">(830.7, 397.8)｜r = 122.5 mm</text>
+
+  <!-- Right Panel: Quantitative Summary Card -->
+  <rect x="686" y="96" width="380" height="408" class="box"/>
+  <text x="704" y="122" class="lbl-bold">10 Hz / ±15 mm 實測數值總表（單組電池）</text>
+
+  <rect x="704" y="138" width="344" height="114" fill="#fef2f2" stroke="#fecaca" rx="8"/>
+  <text x="718" y="160" class="red">測點 A｜DummyFramePad 上方・上端</text>
+  <text x="718" y="180" class="lbl">• 水平位移 ΔX：±13.82 mm（P-P 27.63 mm）</text>
+  <text x="718" y="200" class="lbl">• 垂直位移 ΔZ：±5.20 mm（P-P 10.39 mm）</text>
+  <text x="718" y="220" class="lbl">• 合位移 |u|：±14.77 mm｜速度 927.5 mm/s</text>
+  <text x="718" y="240" class="red">• 合成加速度：5.95 G（主頻 10 Hz / 二倍頻 20 Hz）</text>
+
+  <rect x="704" y="264" width="344" height="114" fill="#fffbeb" stroke="#fde68a" rx="8"/>
+  <text x="718" y="286" class="orange">測點 B｜DummyFramePad 上方・下端</text>
+  <text x="718" y="306" class="lbl">• 水平位移 ΔX：±3.49 mm（P-P 6.98 mm）</text>
+  <text x="718" y="326" class="lbl">• 垂直位移 ΔZ：±0.38 mm（P-P 0.76 mm）</text>
+  <text x="718" y="346" class="lbl">• 合位移 |u|：±3.52 mm（僅為上端 23.8%）</text>
+  <text x="718" y="366" class="orange">• 合成加速度：1.42 G（主頻 10 Hz / 二倍頻 20 Hz）</text>
+
+  <rect x="704" y="390" width="344" height="100" fill="#eff6ff" stroke="#bfdbfe" rx="8"/>
+  <text x="718" y="412" class="blue">Bosch PT 800（3.8 kg）慣性負載對照</text>
+  <text x="718" y="432" class="lbl">• 上方電池組：CG 4.01 G → 動態慣性力 149.4 N</text>
+  <text x="718" y="452" class="lbl">• 下方電池組：CG 3.16 G → 動態慣性力 117.8 N</text>
+  <text x="718" y="472" class="lbl-sm">• 單次測試僅安裝上方或下方單一電池與 MOUNT 組</text>
+
+  <!-- Legend -->
+  <rect x="34" y="518" width="1032" height="34" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="7"/>
+  <circle cx="58" cy="535" r="6" fill="#137a47"/>
+  <text x="72" y="539" class="green">後軸旋轉樞軸</text>
+  <circle cx="195" cy="535" r="6" fill="#0f5cc0"/>
+  <text x="209" y="539" class="blue">前叉轉軸 / 電池質心</text>
+  <circle cx="385" cy="535" r="6" fill="#d92d20"/>
+  <text x="399" y="539" class="red">測點 A（上端 MOUNT_LOWER）</text>
+  <circle cx="620" cy="535" r="6" fill="#dc6803"/>
+  <text x="634" y="539" class="orange">測點 B（下端 MOUNT_LOWER）</text>
+  <circle cx="855" cy="535" r="5" fill="#94a3b8"/>
+  <text x="869" y="539" class="lbl-sm">下方電池組對照位置</text>
+</svg>

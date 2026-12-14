@@ -235,8 +235,17 @@
   async function renderDoc(docPath) {
     state.currentDoc = docPath;
     buildSidebar();
-    els.mainContent.innerHTML = `<div class="loading">載入文件：${escapeHtml(docPath)} ...</div>`;
     els.breadcrumb.innerHTML = `<a href="#home">總覽</a> / <strong>${escapeHtml(docPath)}</strong>`;
+
+    if (docPath.endsWith('.html')) {
+      els.rawMdLink.href = `./${docPath}`;
+      els.rawMdLink.textContent = '新分頁全螢幕開啟 ↗';
+      els.mainContent.innerHTML = `<div class="doc-card" style="padding:0;overflow:hidden;"><iframe src="./${encodeURI(docPath)}" style="width:100%;height:86vh;border:0;display:block;" title="${escapeHtml(docPath)}"></iframe></div>`;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    els.mainContent.innerHTML = `<div class="loading">載入文件：${escapeHtml(docPath)} ...</div>`;
     els.rawMdLink.href = `${state.catalog.repoUrl}/blob/main/${docPath}`;
     els.rawMdLink.textContent = '在 GitHub 檢視原始 MD';
 
@@ -266,7 +275,7 @@
         });
       });
 
-      // Rewrite relative markdown links into SPA hash routes
+      // Rewrite relative markdown and html links into SPA hash routes
       container.querySelectorAll('a').forEach((a) => {
         const rawHref = a.getAttribute('href');
         if (!rawHref || /^(https?:|mailto:|#)/.test(rawHref)) {
@@ -278,7 +287,7 @@
         }
         const [pathOnly] = rawHref.split('#');
         const resolved = resolveRelativePath(docPath, pathOnly);
-        if (resolved.endsWith('.md')) {
+        if (resolved.endsWith('.md') || resolved.endsWith('.html')) {
           a.setAttribute('href', `#doc=${encodeURIComponent(resolved)}`);
         } else {
           a.setAttribute('href', `./${resolved}`);

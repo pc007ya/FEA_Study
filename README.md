@@ -30,9 +30,13 @@ FEA_Study/
 ├── fork/                              # 前叉（Fork）
 │   ├── README.md                      # 前叉 FEA 邊界條件、示意圖、施力點與力量主頁
 │   └── images/fork_bc_loads.svg
-└── full-bike-impact/                  # 整車落下與跳躍衝擊（Full-Bike Impact）
-    ├── README.md                      # 整車衝擊 FEA 邊界條件、示意圖、配重與初速度主頁
-    └── images/full_bike_impact_bc_loads.svg
+├── full-bike-impact/                  # 整車落下與跳躍衝擊（Full-Bike Impact）
+│   ├── README.md                      # 整車衝擊 FEA 邊界條件、示意圖、配重與初速度主頁
+│   └── images/full_bike_impact_bc_loads.svg
+└── vibration/                         # 電池與治具震動分析（Vibration）
+    ├── README.md                      # 震動機台實測座標、邊界條件與數值總表
+    ├── images/vibration_rig_bc_loads.svg
+    └── battery-mount-v1/simulator.html # 可調 Hz / Cycle 互動視覺化模擬器
 ```
 
 ## GitHub Pages 網頁導覽
@@ -50,6 +54,7 @@ FEA_Study/
 | 座管（Seatpost） | [seatpost/README.md](./seatpost/README.md) | ISO 4210-9:2023 | 待建置首個專案 |
 | 前叉（Fork） | [fork/README.md](./fork/README.md) | ISO 4210-6:2023 | 待建置首個專案 |
 | 整車落下與衝擊（Full-Bike Impact） | [full-bike-impact/README.md](./full-bike-impact/README.md) | E-MTB Drop Test / ISO 4210-6 4.2 | 待建置首個專案 |
+| 電池與治具震動（Vibration） | [vibration/README.md](./vibration/README.md) | VibrationMC_1241 (±15 mm @ 10 Hz) | [互動視覺化模擬器](./vibration/battery-mount-v1/simulator.html) |
 
 ## 通用求解環境與常用材料參數
 

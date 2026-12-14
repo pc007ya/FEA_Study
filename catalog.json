@@ -89,6 +89,32 @@
       "mainPage": "full-bike-impact/README.md",
       "projects": [],
       "comparisons": []
+    },
+    {
+      "id": "vibration",
+      "name": "Vibration",
+      "labelZh": "電池與治具震動分析",
+      "standard": "VibrationMC_1241 (±15 mm @ 10 Hz)",
+      "status": "active",
+      "summary": "依 VibrationMC_1241.stp 實測座標建立；前端 ±15 mm 垂直激振＋後軸旋轉樞軸＋Bosch PT 800 (3.8 kg)，含可調 Hz / Cycle 互動視覺化模擬器。",
+      "mainPage": "vibration/README.md",
+      "projects": [
+        {
+          "id": "battery-mount-v1",
+          "name": "VibrationMC_1241 電池治具",
+          "subtitle": "DummyFramePad_V1 上方／下方單組電池＋JIG BATTERY MOUNT_LOWER",
+          "overview": "vibration/README.md",
+          "versions": [
+            {
+              "tag": "互動視覺化",
+              "status": "done",
+              "title": "可調 Hz / Cycle 互動模擬器",
+              "path": "vibration/battery-mount-v1/simulator.html"
+            }
+          ]
+        }
+      ],
+      "comparisons": []
     }
   ]
 }
