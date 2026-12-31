@@ -436,25 +436,28 @@
         const { ctx, w, h } = setupCanvas(document.getElementById('cvRig'));
         ctx.clearRect(0, 0, w, h);
         const cfg = CONFIGS[st.mode];
+        const isUpper = st.mode === 'upper';
 
-        // Scale CAD X[220..940], Z[140..880] into canvas
-        const padL = 42, padR = 28, padT = 26, padB = 38;
-        const sx = (w - padL - padR) / 720;
-        const sy = (h - padT - padB) / 740;
+        // Uniform-scale CAD viewport X[190..990] (800 mm), Z[90..900] (810 mm)
+        const X_MIN = 190, X_SPAN = 800;
+        const Z_MIN = 90,  Z_SPAN = 810;
+        const padL = 36, padR = 24, padT = 22, padB = 30;
+        const sx = (w - padL - padR) / X_SPAN;
+        const sy = (h - padT - padB) / Z_SPAN;
         const sc = Math.min(sx, sy);
-        const ox = padL + (w - padL - padR - 720 * sc) / 2;
-        const oy = h - padB - (h - padT - padB - 740 * sc) / 2;
-        const toC = (x, z) => [ox + (x - 220) * sc, oy - (z - 140) * sc];
+        const ox = padL + (w - padL - padR - X_SPAN * sc) / 2;
+        const oy = h - padB - (h - padT - padB - Z_SPAN * sc) / 2;
+        const toC = (x, z) => [ox + (x - X_MIN) * sc, oy - (z - Z_MIN) * sc];
 
-        // Light grid
+        // Light grid (every 100 mm in CAD coordinates)
         ctx.strokeStyle = '#eef3f9';
         ctx.lineWidth = 1;
-        for (let gx = 250; gx <= 900; gx += 100) {
-          const [cx] = toC(gx, 140);
+        for (let gx = 200; gx <= 950; gx += 100) {
+          const [cx] = toC(gx, Z_MIN);
           ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, h - padB); ctx.stroke();
         }
-        for (let gz = 200; gz <= 850; gz += 100) {
-          const [, cy] = toC(220, gz);
+        for (let gz = 100; gz <= 900; gz += 100) {
+          const [, cy] = toC(X_MIN, gz);
           ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(w - padR, cy); ctx.stroke();
         }
 
@@ -470,70 +473,116 @@
           return { x: P_REAR.x + rx0 * cd - rz0 * sd, z: P_REAR.z + rx0 * sd + rz0 * cd };
         };
 
-        const pForkNow = rotPt(P_FORK);
-        const pHtNow   = rotPt(P_HT);
-        const pTopNow  = rotPt(cfg.top);
-        const pBotNow  = rotPt(cfg.bot);
-        const pCgNow   = rotPt(cfg.cg);
+        // Unit vectors along DummyFramePad_V1 (-65 deg) and outward normal (+x, +z)
+        const PAD_C = { x: 715.10, z: 546.42 };
+        const PAD_U = { x: Math.cos(-65 * Math.PI / 180), z: Math.sin(-65 * Math.PI / 180) }; // (0.4226, -0.9063)
+        const PAD_N = { x: -PAD_U.z, z: PAD_U.x }; // (0.9063, 0.4226)
+        const PAD_TOP = { x: PAD_C.x - 305 * PAD_U.x, z: PAD_C.z - 305 * PAD_U.z }; // (586.2, 822.8)
+        const PAD_BOT = { x: PAD_C.x + 300 * PAD_U.x, z: PAD_C.z + 300 * PAD_U.z }; // (841.9, 274.5)
+        const FORK_CROWN = { x: 466.2, z: 733.0 }; // top of 虛擬前叉光桿 L/R
 
-        // Draw static ghost outline (neutral pose)
+        const orientedRect = (c, u, n, halfL, halfT) => [
+          { x: c.x - halfL * u.x - halfT * n.x, z: c.z - halfL * u.z - halfT * n.z },
+          { x: c.x + halfL * u.x - halfT * n.x, z: c.z + halfL * u.z - halfT * n.z },
+          { x: c.x + halfL * u.x + halfT * n.x, z: c.z + halfL * u.z + halfT * n.z },
+          { x: c.x - halfL * u.x + halfT * n.x, z: c.z - halfL * u.z + halfT * n.z },
+        ];
+
+        const drawPoly = (pts, fill, stroke, lw = 1.5, doRotate = true) => {
+          ctx.beginPath();
+          pts.forEach((p, i) => {
+            const rp = doRotate ? rotPt(p) : p;
+            const [cx, cy] = toC(rp.x, rp.z);
+            if (i === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+          });
+          ctx.closePath();
+          if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+          if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+        };
+
+        const pForkNow  = rotPt(P_FORK);
+        const pCrownNow = rotPt(FORK_CROWN);
+        const pHtNow    = rotPt(P_HT);
+        const pTopNow   = rotPt(cfg.top);
+        const pBotNow   = rotPt(cfg.bot);
+        const pCgNow    = rotPt(cfg.cg);
+
+        // 1. Static neutral ghost outline (true CAD path: Fork -> Crown -> HT -> PadTop -> Rear)
         ctx.save();
         ctx.strokeStyle = '#cbd5e1';
         ctx.setLineDash([4, 4]);
-        ctx.lineWidth = 2;
-        const [rx, ry] = toC(P_REAR.x, P_REAR.z);
-        const [fx0, fy0] = toC(P_FORK.x, P_FORK.z);
-        const [hx0, hy0] = toC(P_HT.x, P_HT.z);
-        ctx.beginPath(); ctx.moveTo(fx0, fy0); ctx.lineTo(hx0, hy0); ctx.lineTo(rx, ry); ctx.stroke();
+        ctx.lineWidth = 1.8;
+        const ghostPts = [P_FORK, FORK_CROWN, P_HT, PAD_TOP, P_REAR];
+        ctx.beginPath();
+        ghostPts.forEach((p, i) => {
+          const [gx, gy] = toC(p.x, p.z);
+          if (i === 0) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
+        });
+        ctx.stroke();
         ctx.restore();
 
-        // Linear rail + shaker base under front fork
+        // 2. Fixed Rear Axle Pedestal (後軸方形治具 X[804..886] Z[95..295])
+        const [rx, ry] = toC(P_REAR.x, P_REAR.z);
+        drawPoly([
+          { x: 804, z: 95 }, { x: 886, z: 95 }, { x: 886, z: 295 }, { x: 804, z: 295 }
+        ], '#e2e8f0', '#64748b', 1.4, false);
+
+        // 3. Shaker Vertical Piston + Linear Rail (直線導軌 X[229..393] Z[123..139] + zIn)
+        const railZ0 = 123 + kinVis.zIn;
+        const [fx0] = toC(P_FORK.x, P_FORK.z);
         const [fx, fy] = toC(pForkNow.x, pForkNow.z);
-        ctx.fillStyle = '#e2e8f0';
-        ctx.strokeStyle = '#64748b';
-        ctx.lineWidth = 1.5;
-        ctx.fillRect(fx0 - 38, fy + 10, 76, 10);
-        ctx.strokeRect(fx0 - 38, fy + 10, 76, 10);
-
-        // Shaker vertical piston
+        const [, railBotY] = toC(P_FORK.x, railZ0);
+        // Shaker piston from ground to rail
         ctx.strokeStyle = '#d92d20';
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(fx0, h - padB); ctx.lineTo(fx0, fy + 20); ctx.stroke();
+        ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(fx0, h - padB); ctx.lineTo(fx0, railBotY); ctx.stroke();
+        // Linear rail bar (moves vertically with shaker)
+        drawPoly([
+          { x: 229, z: railZ0 }, { x: 393, z: railZ0 },
+          { x: 393, z: railZ0 + 18 }, { x: 229, z: railZ0 + 18 }
+        ], '#cbd5e1', '#475569', 1.4, false);
+        // Sliding fork clevis (slides horizontally along X with pForkNow.x)
+        drawPoly([
+          { x: pForkNow.x - 26, z: railZ0 + 18 }, { x: pForkNow.x + 26, z: railZ0 + 18 },
+          { x: pForkNow.x + 18, z: pForkNow.z + 12 }, { x: pForkNow.x - 18, z: pForkNow.z + 12 }
+        ], '#dbeafe', '#0f5cc0', 1.5, false);
 
-        // Rigid Head Tube + DummyFork + DummyFramePad_V1
-        const [hx, hy] = toC(pHtNow.x, pHtNow.z);
-        const [tx, ty] = toC(pTopNow.x, pTopNow.z);
-        const [bx, by] = toC(pBotNow.x, pBotNow.z);
-        const [cgx, cgy] = toC(pCgNow.x, pCgNow.z);
-
-        // DummyFork
+        // 4. DummyFork (虛擬前叉光桿 L/R from P_FORK to FORK_CROWN)
+        const [crx, cry] = toC(pCrownNow.x, pCrownNow.z);
         ctx.strokeStyle = '#334155';
-        ctx.lineWidth = 7;
+        ctx.lineWidth = Math.max(5, 22 * sc);
         ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(hx, hy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(crx, cry); ctx.stroke();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = Math.max(2.5, 10 * sc);
+        ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(crx, cry); ctx.stroke();
 
-        // DummyFramePad_V1
-        ctx.strokeStyle = '#64748b';
-        ctx.lineWidth = 14;
-        ctx.beginPath(); ctx.moveTo(hx + 8, hy + 8); ctx.lineTo(rx, ry); ctx.stroke();
-        ctx.strokeStyle = '#dce6f2';
-        ctx.lineWidth = 9;
-        ctx.beginPath(); ctx.moveTo(hx + 8, hy + 8); ctx.lineTo(rx, ry); ctx.stroke();
+        // 5. Rigid Virtual Head Tube (DummyHT65) + Structural Neck to DummyFramePad_V1
+        drawPoly([
+          { x: 455, z: 715 }, { x: 595, z: 715 }, { x: 635, z: 790 }, { x: 575, z: 835 }, { x: 485, z: 820 }
+        ], '#1e293b', '#0f172a', 1.5, true);
 
-        // Rigid Virtual Head Tube block
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 13;
-        ctx.beginPath(); ctx.moveTo(hx - 10, hy - 18); ctx.lineTo(hx + 10, hy + 18); ctx.stroke();
+        // 6. DummyFramePad_V1 (exact -65 deg plate centered at (715.1, 546.42), 610 x 48 mm)
+        const padPoly = orientedRect(PAD_C, PAD_U, PAD_N, 305, 24);
+        drawPoly(padPoly, '#dce6f2', '#475569', 2, true);
 
-        // Active Single Battery (BB PT 800, 3.8 kg)
-        ctx.strokeStyle = 'rgba(105, 56, 239, 0.30)';
-        ctx.lineWidth = 18;
-        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(bx, by); ctx.stroke();
-        ctx.strokeStyle = '#6938ef';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(bx, by); ctx.stroke();
+        // 7. Inactive alternative mounts (faint dashed outline for reference)
+        const altCfg = CONFIGS[isUpper ? 'lower' : 'upper'];
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        drawPoly(orientedRect(altCfg.top, PAD_U, PAD_N, 26, 16), 'rgba(148,163,184,0.12)', '#94a3b8', 1, true);
+        drawPoly(orientedRect(altCfg.bot, PAD_U, PAD_N, 26, 16), 'rgba(148,163,184,0.12)', '#94a3b8', 1, true);
+        ctx.restore();
 
-        // Draw arc trajectories for Top & Bot mounts
+        // 8. Active JIG BATTERY MOUNT_LOWER blocks (exact STEP centers cfg.top & cfg.bot)
+        drawPoly(orientedRect(cfg.top, PAD_U, PAD_N, 28, 17), '#fee2e2', '#d92d20', 1.8, true);
+        drawPoly(orientedRect(cfg.bot, PAD_U, PAD_N, 28, 17), '#fef3c7', '#d97706', 1.8, true);
+
+        // 9. Active Single Battery (BB PT 800, 3.8 kg) centered at TRUE STEP cfg.cg (430 x 72 mm along -65 deg)
+        const battPoly = orientedRect(cfg.cg, PAD_U, PAD_N, 215, 36);
+        drawPoly(battPoly, 'rgba(105, 56, 239, 0.22)', '#6938ef', 2.2, true);
+
+        // 10. Arc trajectories for active Top & Bot mounts
         for (const [pt, col] of [[cfg.top, '#d92d20'], [cfg.bot, '#d97706']]) {
           const r = Math.hypot(pt.x - P_REAR.x, pt.z - P_REAR.z);
           const a0 = Math.atan2(pt.z - P_REAR.z, pt.x - P_REAR.x);
@@ -549,36 +598,51 @@
           ctx.stroke();
         }
 
-        // Fixed rear axle pin symbol
+        // 11. Fixed rear axle pin symbol
         ctx.fillStyle = '#0f7a43';
         ctx.beginPath(); ctx.arc(rx, ry, 7, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#0f7a43';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(rx, ry + 7); ctx.lineTo(rx - 13, ry + 26); ctx.lineTo(rx + 13, ry + 26); ctx.closePath(); ctx.stroke();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
 
-        // Key dots
-        const dot = (x, y, col, r=6) => {
+        // 12. Key dots
+        const [tx, ty] = toC(pTopNow.x, pTopNow.z);
+        const [bx, by] = toC(pBotNow.x, pBotNow.z);
+        const [cgx, cgy] = toC(pCgNow.x, pCgNow.z);
+        const dot = (x, y, col, r = 5.5) => {
           ctx.fillStyle = col;
           ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
         };
-        dot(fx, fy, '#0f5cc0', 6);
-        dot(tx, ty, '#d92d20', 7);
-        dot(bx, by, '#d97706', 7);
+        dot(fx, fy, '#0f5cc0', 5.5);
+        dot(tx, ty, '#d92d20', 6);
+        dot(bx, by, '#d97706', 6);
         dot(cgx, cgy, '#6938ef', 6);
 
-        // Labels
-        ctx.font = '600 11.5px "Noto Sans TC", sans-serif';
-        ctx.fillStyle = '#d92d20';
-        ctx.fillText('上端 MOUNT_LOWER', tx + 10, ty - 6);
-        ctx.fillStyle = '#d97706';
-        ctx.fillText('下端 MOUNT_LOWER', bx - 122, by + 18);
-        ctx.fillStyle = '#6938ef';
-        ctx.fillText('PT 800 質心 (3.8kg)', cgx + 10, cgy + 4);
+        // 13. Clean non-overlapping labels for Upper & Lower modes
+        ctx.font = '600 11px "Noto Sans TC", sans-serif';
+        if (isUpper) {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#d92d20';
+          ctx.fillText('上端 MOUNT', tx + 10, ty - 14);
+          ctx.fillStyle = '#6938ef';
+          ctx.fillText('PT 800 質心', cgx + 12, cgy - 8);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#d97706';
+          ctx.fillText('下端 MOUNT', bx - 12, by + 16);
+        } else {
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#d92d20';
+          ctx.fillText('上端 MOUNT', tx - 14, ty - 10);
+          ctx.fillStyle = '#6938ef';
+          ctx.fillText('PT 800 質心', cgx - 14, cgy + 4);
+          ctx.fillStyle = '#d97706';
+          ctx.fillText('下端 MOUNT', bx - 14, by + 14);
+        }
+        ctx.textAlign = 'center';
         ctx.fillStyle = '#0f7a43';
-        ctx.fillText('後軸樞軸', rx - 24, ry + 42);
+        ctx.fillText('後軸樞軸', rx, ry + 26);
         ctx.fillStyle = '#0f5cc0';
-        ctx.fillText(`前端 ±${st.amp}mm`, fx - 32, fy - 12);
+        ctx.fillText(`前端 ±${st.amp}mm`, fx, fy - 14);
+        ctx.textAlign = 'left';
       }
 
       function drawWaveChart(cvId, seriesList, yLabel, cursorFrac) {
