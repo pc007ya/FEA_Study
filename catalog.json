@@ -50,11 +50,32 @@
       "id": "frame-ebike",
       "name": "FRAME EBIKE",
       "labelZh": "電輔車車架",
-      "standard": "ISO 4210-6:2023 / EN 15194",
-      "status": "ready",
-      "summary": "後軸鉸支＋前軸滾支；踏頻 1,000–1,200 N、水平 ±450–1,200 N、垂向 1,000–1,200 N、後碟煞 700 N 與馬達扭矩 85–120 N·m。",
+      "standard": "ISO 4210-6:2023 / EN 15194 / BB UFI 3.0",
+      "status": "active",
+      "summary": "後軸鉸支＋前軸滾支；踏頻 1,000–1,200 N、水平 ±450–1,200 N、垂向 1,000–1,200 N、後碟煞 700 N 與 BB UFI 3.0 頭管剛性 BTSI（BDU47YY ≤ 1.1 / BDG47YY ≤ 0.8）。",
       "mainPage": "frame-ebike/README.md",
-      "projects": [],
+      "projects": [
+        {
+          "id": "bb-ufi3-frame-test",
+          "name": "BB UFI 3.0 車架測試",
+          "subtitle": "BDU47YY / BDG47YY 靜態頭管剛性（BTSI）與動態疲勞邊界條件",
+          "overview": "frame-ebike/bb-ufi3-frame-test/README.md",
+          "versions": [
+            {
+              "tag": "測試規範",
+              "status": "done",
+              "title": "BB UFI 3.0 車架測試規範與 FEM 邊界條件",
+              "path": "frame-ebike/bb-ufi3-frame-test/README.md"
+            },
+            {
+              "tag": "BTSI 計算器",
+              "status": "done",
+              "title": "Head Tube Stiffness & BTSI 互動計算器 (V9.0)",
+              "path": "frame-ebike/bb-ufi3-frame-test/btsi_calculator.html"
+            }
+          ]
+        }
+      ],
       "comparisons": []
     },
     {
@@ -96,7 +117,7 @@
       "labelZh": "電池與治具震動分析",
       "standard": "VibrationMC_1241 (±15 mm @ 10 Hz)",
       "status": "active",
-      "summary": "依 VibrationMC_1241.stp 實測座標建立；前端 ±15 mm 垂直激振＋後軸旋轉樞軸＋Bosch PT 800 (3.8 kg)，含可調 Hz / Cycle 互動視覺化模擬器。",
+      "summary": "依 VibrationMC_1241.stp 實測座標建立；前端 ±15 mm 垂直激振＋後軸旋轉樞軸＋BB PT 800 (3.8 kg)，含可調 Hz / Cycle 互動視覺化模擬器。",
       "mainPage": "vibration/README.md",
       "projects": [
         {

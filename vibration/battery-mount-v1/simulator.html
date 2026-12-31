@@ -170,7 +170,7 @@
     <header class="header">
       <div>
         <h1>VibrationMC_1241 電池震動視覺化分析（可即時調整 Hz / Cycle）</h1>
-        <p>依 VibrationMC_1241.stp 實測座標（mm）｜後軸旋轉樞軸 (844, 276)｜前叉轉軸 (321, 256.5)｜Bosch PT 800（3.8 kg，質心於電池中心）</p>
+        <p>依 VibrationMC_1241.stp 實測座標（mm）｜後軸旋轉樞軸 (844, 276)｜前叉轉軸 (321, 256.5)｜BB PT 800（3.8 kg，質心於電池中心）</p>
       </div>
       <div class="mode-switch">
         <button class="mode-btn active" id="btnUpper">上開電池（DummyFramePad 上方單組）</button>
@@ -239,7 +239,7 @@
         <div class="kpi-sub" id="kpiBSub">ΔX ±3.49 / ΔZ ±0.38 mm｜221 mm/s</div>
       </div>
       <div class="kpi purple">
-        <div class="kpi-title">Bosch PT 800（3.8 kg）質心慣性力</div>
+        <div class="kpi-title">BB PT 800（3.8 kg）質心慣性力</div>
         <div class="kpi-main" id="kpiCG">4.01 G｜149.4 N</div>
         <div class="kpi-sub" id="kpiCGSub">含 1G 重力上限 186.7 N｜10萬次耗時 2.78 hr</div>
       </div>
@@ -257,7 +257,7 @@
           <span><i class="dot" style="background:#0f5cc0"></i>前叉轉軸 (321, 256.5)</span>
           <span><i class="dot" style="background:#d92d20"></i>上端 MOUNT_LOWER</span>
           <span><i class="dot" style="background:#d97706"></i>下端 MOUNT_LOWER</span>
-          <span><i class="dot" style="background:#6938ef"></i>Bosch PT 800 質心 (3.8 kg)</span>
+          <span><i class="dot" style="background:#6938ef"></i>BB PT 800 質心 (3.8 kg)</span>
         </div>
       </div>
 
@@ -308,7 +308,7 @@
     (() => {
       // Exact STEP-measured coordinates (mm) from VibrationMC_1241.stp
       const G_ACC = 9806.65; // mm/s^2
-      const M_BATT = 3.8;    // kg (Bosch PowerTube 800)
+      const M_BATT = 3.8;    // kg (BB PT 800)
       const P_REAR = { x: 844.0, z: 276.0 };
       const P_FORK = { x: 321.0, z: 256.5 };
       const P_HT   = { x: 525.0, z: 771.0 };
@@ -517,7 +517,7 @@
         ctx.lineWidth = 13;
         ctx.beginPath(); ctx.moveTo(hx - 10, hy - 18); ctx.lineTo(hx + 10, hy + 18); ctx.stroke();
 
-        // Active Single Battery (Bosch PT 800, 3.8 kg)
+        // Active Single Battery (BB PT 800, 3.8 kg)
         ctx.strokeStyle = 'rgba(105, 56, 239, 0.30)';
         ctx.lineWidth = 18;
         ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(bx, by); ctx.stroke();

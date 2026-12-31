@@ -23,14 +23,15 @@ FEA_Study/
 │   └── images/handlebar_bc_loads.svg
 ├── frame-ebike/                       # 電輔車車架（FRAME EBIKE）
 │   ├── README.md                      # 電輔車架 FEA 邊界條件、示意圖、施力點與力量主頁
-│   └── images/frame_ebike_bc_loads.svg
+│   ├── images/frame_ebike_bc_loads.svg
+│   └── bb-ufi3-frame-test/         # BB UFI 3.0 車架測試規範與 BTSI 互動計算器
 ├── seatpost/                          # 座管（Seatpost）
 │   ├── README.md                      # 座管 FEA 邊界條件、示意圖、施力點與力量主頁
 │   └── images/seatpost_bc_loads.svg
 ├── fork/                              # 前叉（Fork）
 │   ├── README.md                      # 前叉 FEA 邊界條件、示意圖、施力點與力量主頁
 │   └── images/fork_bc_loads.svg
-├── full-bike-impact/                  # 整車落下與跳躍衝擊（Full-Bike Impact）
+├── full-bike-impact/                  # 整車落下與衝擊（Full-Bike Impact）
 │   ├── README.md                      # 整車衝擊 FEA 邊界條件、示意圖、配重與初速度主頁
 │   └── images/full_bike_impact_bc_loads.svg
 └── vibration/                         # 電池與治具震動分析（Vibration）
@@ -50,7 +51,7 @@ FEA_Study/
 |---|---|---|---|
 | 龍頭（Stem） | [stem/README.md](./stem/README.md) | ISO 4210-5 MTB / 電輔重載 | [STEM_V5](./stem/stem-v5/README.md)（Rev.1 完成、Rev.2 規劃中） |
 | 車把（Handlebar） | [handlebar/README.md](./handlebar/README.md) | ISO 4210-5 | 待建置首個專案 |
-| 電輔車車架（FRAME EBIKE） | [frame-ebike/README.md](./frame-ebike/README.md) | ISO 4210-6:2023 / EN 15194 | 待建置首個專案 |
+| 電輔車車架（FRAME EBIKE） | [frame-ebike/README.md](./frame-ebike/README.md) | ISO 4210-6:2023 / EN 15194 / BB UFI 3.0 | [BB UFI 3.0 車架測試](./frame-ebike/bb-ufi3-frame-test/README.md) · [BTSI 計算器](./frame-ebike/bb-ufi3-frame-test/btsi_calculator.html) |
 | 座管（Seatpost） | [seatpost/README.md](./seatpost/README.md) | ISO 4210-9:2023 | 待建置首個專案 |
 | 前叉（Fork） | [fork/README.md](./fork/README.md) | ISO 4210-6:2023 | 待建置首個專案 |
 | 整車落下與衝擊（Full-Bike Impact） | [full-bike-impact/README.md](./full-bike-impact/README.md) | E-MTB Drop Test / ISO 4210-6 4.2 | 待建置首個專案 |

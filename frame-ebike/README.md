@@ -39,8 +39,8 @@
 
 ## 2. 專案與版本索引
 
-| 專案名稱 | 車種與馬達／電池配置 | 版本 | 狀態 | 報告連結 |
+| 專案名稱 | 車種與馬達／電池配置 | 版本 | 狀態 | 報告與工具連結 |
 |---|---|---|---|---|
-| （尚未建立） | — | — | 待新增 | — |
+| **BB eBike UFI 3.0 車架測試** | UFI 3.0（BDU47YY / BDG47YY）靜態 BTSI 與動態疲勞規範 | V4.0 / V9.0 | 已完成 | [規範與邊界條件](./bb-ufi3-frame-test/README.md) · [BTSI 互動計算器](./bb-ufi3-frame-test/btsi_calculator.html) |
 
 新增專案目錄範例：`frame-ebike/<project-name>/rev1/`。

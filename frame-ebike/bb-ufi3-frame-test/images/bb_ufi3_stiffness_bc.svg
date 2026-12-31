@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e8eef5" stroke-width="1"/>
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#137a47" stroke-width="2"/>
+    </pattern>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d92d20"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f5cc0"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6938ef"/>
+    </marker>
+    <marker id="arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 2 L 10 5 L 0 8 z" fill="#526071"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "Consolas", monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #16202a; }
+    .subtitle { font-size: 13px; fill: #526071; }
+    .lbl-bold { font-size: 13px; font-weight: 700; fill: #16202a; }
+    .lbl { font-size: 12px; fill: #334155; }
+    .lbl-sm { font-size: 11px; fill: #475569; }
+    .red { fill: #b42318; font-weight: 700; font-size: 12.5px; }
+    .orange { fill: #b54708; font-weight: 700; font-size: 12.5px; }
+    .purple { fill: #5925dc; font-weight: 700; font-size: 12.5px; }
+    .green { fill: #0e6037; font-weight: 700; font-size: 12px; }
+    .blue { fill: #0f5cc0; font-weight: 700; font-size: 12.5px; }
+    .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }
+    .fixed-bar { fill: url(#hatch); stroke: #137a47; stroke-width: 2; }
+  </style>
+
+  <rect width="1100" height="580" fill="#f8fafc"/>
+  <rect x="16" y="16" width="1068" height="548" fill="url(#grid)" stroke="#cbd5e1" stroke-width="1.5" rx="12"/>
+  <rect x="16" y="16" width="1068" height="64" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="12"/>
+  <text x="36" y="45" class="title">BB eBike UFI 3.0 車架測試｜頭管扭轉剛性（BTSI）與 DU 動態邊界示意圖</text>
+  <text x="36" y="66" class="subtitle">依據 BB UFI 3.0 測試規範 V4.0 &amp; OEM_Frame_Stiffness_v9.0｜含 Steel Dummy 對照量測、30 ± 2 N·m 鎖付與 BDU47 / BDG47 門檻</text>
+
+  <!-- Left Panel: Static Head Tube Stiffness Test (BTSI) -->
+  <rect x="34" y="96" width="636" height="408" class="box"/>
+  <text x="52" y="122" class="lbl-bold">靜態測試（5.1）：頭管扭轉剛性與 BTSI 量測設置（傳動側朝向桌面）</text>
+
+  <!-- Test Rod extending from Head Tube -->
+  <line x1="210" y1="210" x2="88" y2="438" stroke="#475569" stroke-width="12" stroke-linecap="round"/>
+  <line x1="210" y1="210" x2="88" y2="438" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Frame lying flat (drive side down toward table) -->
+  <!-- Head tube at (210, 210), Down tube to Motor (425, 290), Top tube to Seat (435, 195), Rear axle (605, 240) -->
+  <line x1="196" y1="186" x2="224" y2="234" stroke="#1e293b" stroke-width="18" stroke-linecap="round"/>
+  <line x1="218" y1="224" x2="425" y2="292" stroke="#334155" stroke-width="18" stroke-linecap="round"/>
+  <line x1="214" y1="198" x2="435" y2="195" stroke="#334155" stroke-width="11" stroke-linecap="round"/>
+  <line x1="425" y1="292" x2="435" y2="195" stroke="#334155" stroke-width="11" stroke-linecap="round"/>
+  <line x1="425" y1="292" x2="605" y2="240" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+  <line x1="435" y1="195" x2="605" y2="240" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Motor Interface / Steel Dummy (30 Nm) -->
+  <circle cx="425" cy="292" r="24" fill="#fef3c7" stroke="#b54708" stroke-width="2.5"/>
+  <text x="348" y="340" class="orange">馬達座：不含 vs 含 Steel Dummy</text>
+  <text x="355" y="356" class="lbl-sm">鎖付扭力 30 ± 2 N·m（精度 &lt; 5%）</text>
+
+  <!-- Hemisphere support under Head Tube center -->
+  <path d="M 196 244 A 14 14 0 0 1 224 244 Z" fill="#dcfce7" stroke="#137a47" stroke-width="2"/>
+  <rect x="190" y="244" width="40" height="12" class="fixed-bar"/>
+  <text x="234" y="256" class="green">頭管中心半球支座（垂向支撐）</text>
+
+  <!-- Downtube anti-slide support -->
+  <polygon points="322,268 310,294 334,294" fill="none" stroke="#137a47" stroke-width="2"/>
+  <rect x="304" y="294" width="36" height="10" class="fixed-bar"/>
+  <text x="250" y="318" class="green">下管防滑側支撐</text>
+
+  <!-- Rear Dropout Fixation (horizontal fixed, rotation around axle allowed) -->
+  <circle cx="605" cy="240" r="8" fill="#137a47"/>
+  <polygon points="605,248 590,276 620,276" fill="none" stroke="#137a47" stroke-width="2.2"/>
+  <rect x="580" y="276" width="50" height="12" class="fixed-bar"/>
+  <text x="515" y="306" class="green">後勾爪三向固定</text>
+  <text x="515" y="322" class="lbl-sm">僅允許繞後軸旋轉</text>
+
+  <!-- Full-suspension rigid shock link note -->
+  <text x="452" y="176" class="lbl-sm">全避震車：以剛性拉桿</text>
+  <text x="452" y="191" class="lbl-sm">鎖定於 20% SAG 長度</text>
+
+  <!-- Dimension a (Dial Gauge) & b (Force F) -->
+  <!-- Dial gauge at a = 400..700 mm -->
+  <circle cx="152" cy="318" r="7" fill="#0f5cc0"/>
+  <line x1="152" y1="318" x2="215" y2="352" stroke="#0f5cc0" stroke-width="2.5" marker-start="url(#arr-blue)"/>
+  <text x="200" y="376" class="blue">量表位置 a = 400–700 mm</text>
+  <text x="200" y="392" class="lbl-sm">讀取 Δx（扣除測棒校準 Δx_CAL）</text>
+
+  <!-- Force F = 98.1 N at b = 1000 mm -->
+  <circle cx="96" cy="422" r="7" fill="#d92d20"/>
+  <line x1="96" y1="422" x2="152" y2="452" stroke="#d92d20" stroke-width="3.8" marker-end="url(#arr-red)"/>
+  <text x="158" y="458" class="red">施力 F = 98.1 N (10 kg) @ b = 1,000 mm</text>
+  <text x="158" y="475" class="lbl-sm">等效扭矩 98.1 N·m｜預壓 2 min 後重載 2 min 量測</text>
+
+  <!-- Dimension lines along rod -->
+  <line x1="184" y1="196" x2="126" y2="304" stroke="#526071" stroke-width="1.4" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <text x="132" y="246" class="lbl-bold">a</text>
+  <line x1="168" y1="186" x2="54" y2="398" stroke="#526071" stroke-width="1.4" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <text x="72" y="294" class="lbl-bold">b = 1000 mm</text>
+
+  <!-- Right Panel: BTSI Thresholds & Dynamic DU Stiffness Targets -->
+  <rect x="686" y="96" width="380" height="408" class="box"/>
+  <text x="704" y="122" class="lbl-bold">BB UFI 3.0 官方檢核指標與 FEM 邊界</text>
+
+  <!-- BTSI Formula & Targets -->
+  <rect x="704" y="138" width="344" height="148" fill="#eff6ff" stroke="#bfdbfe" rx="8"/>
+  <text x="718" y="160" class="blue">BB 扭轉剛性指標（BTSI, V9.0）</text>
+  <text x="718" y="182" class="lbl mono">BTSI = (1000/k_wo - 1000/k_w) / 3.2</text>
+  <text x="718" y="206" class="green">• UFI 3.0 BDU47YY：BTSI ≤ 1.1 合格</text>
+  <text x="718" y="226" class="green">• UFI 3.0 BDG47YY：BTSI ≤ 0.8 合格</text>
+  <text x="718" y="246" class="lbl">• UFI 2.0 BDU31/34/38YY：BTSI ≤ 1.2 合格</text>
+  <text x="718" y="270" class="red">• 超出上限 → 車架介面過軟（須補強馬達座）</text>
+
+  <!-- Dynamic Testing DU Stiffness Box -->
+  <rect x="704" y="298" width="344" height="192" fill="#f8fafc" stroke="#cbd5e1" rx="8"/>
+  <text x="718" y="320" class="purple">動態疲勞（ISO 4210-6 / EN 17404）DU 剛性</text>
+  <text x="718" y="340" class="lbl-sm">FEM 邊界：固定後鎖孔，於前鎖孔中心獨立施加：</text>
+  <text x="718" y="357" class="lbl-sm">F = 10 kN（縱向）、M_horiz = 10 N·m、M_vert = 10 N·m</text>
+  <text x="718" y="382" class="lbl-bold">BDU4741 (V1)：61 kN/mm｜910 / 510 N·m/°</text>
+  <text x="718" y="404" class="lbl-bold">BDU4742 (V2)：61 kN/mm｜1141 / 715 N·m/°</text>
+  <text x="718" y="426" class="lbl-bold">BDG47YY：44 kN/mm｜489 / 489 N·m/°</text>
+  <text x="718" y="452" class="orange">• 鎖付扭力：30 N·m（精度 &lt; 5%）</text>
+  <text x="718" y="472" class="lbl-sm">• ISO 4210-6 4.3 踏頻疲勞後須更換 Friction Sleeve</text>
+
+  <!-- Legend -->
+  <rect x="34" y="518" width="1032" height="34" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="7"/>
+  <rect x="50" y="528" width="18" height="14" class="fixed-bar"/>
+  <text x="75" y="539" class="green">後勾爪固定 / 頭管半球支座 / 下管防滑</text>
+  <line x1="330" y1="535" x2="365" y2="535" stroke="#d92d20" stroke-width="3" marker-end="url(#arr-red)"/>
+  <text x="373" y="539" class="red">靜態測試力 F = 98.1 N</text>
+  <circle cx="555" cy="535" r="6" fill="#0f5cc0"/>
+  <text x="568" y="539" class="blue">量表位置 a（扣 Δx_CAL）</text>
+  <circle cx="755" cy="535" r="6" fill="#fef3c7" stroke="#b54708" stroke-width="2"/>
+  <text x="768" y="539" class="orange">Steel Dummy (30 ± 2 N·m)</text>
+</svg>

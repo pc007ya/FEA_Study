@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BB eBike UFI 3.0 頭管剛性與 BTSI 互動計算器</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --pass-bg: #ecfdf5;
+      --pass-border: #10b981;
+      --pass-text: #047857;
+      --fail-bg: #fef2f2;
+      --fail-border: #ef4444;
+      --fail-text: #b91c1c;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button.preset-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button.preset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .interface-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 720px) {
+      .interface-tabs { grid-template-columns: 1fr; }
+    }
+    .tab-btn {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn .tab-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .tab-btn .tab-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .tab-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .tab-btn.active .tab-title { color: var(--accent); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 840px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-card.status-pass {
+      background: var(--pass-bg);
+      border-color: var(--pass-border);
+    }
+    .kpi-card.status-fail {
+      background: var(--fail-bg);
+      border-color: var(--fail-border);
+    }
+    .kpi-card.status-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin: 4px 0 2px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .status-pass .kpi-value, .status-pass .kpi-note { color: var(--pass-text); }
+    .status-fail .kpi-value, .status-fail .kpi-note { color: var(--fail-text); }
+    .status-warn .kpi-value, .status-warn .kpi-note { color: var(--warn-text); }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .panel h2 {
+      margin: 0 0 12px 0;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .meas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      background: #fff;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .sub-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sub-stats strong { color: var(--text); }
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+    canvas {
+      width: 100%;
+      height: 300px;
+      display: block;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .formula-box {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #334155;
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>BB eBike 車架頭管剛性與 BTSI 互動計算器</h1>
+        <p class="subtitle">依據 BB OEM Frame Stiffness V9.0 與 BB UFI 3.0 測試規範 V4.0 官方公式建置（支援實測與 FEA 預估）</p>
+      </div>
+      <div class="presets">
+        <button class="preset-btn" onclick="applyPreset('pass')">載入合格範例</button>
+        <button class="preset-btn" onclick="applyPreset('fail')">載入過軟範例</button>
+        <button class="preset-btn" onclick="applyPreset('fea')">FEA 模擬模式 (Δx_CAL=0)</button>
+      </div>
+    </header>
+
+    <div class="interface-tabs" role="tablist">
+      <button class="tab-btn active" id="tab-bdu47" onclick="selectInterface('bdu47')">
+        <div class="tab-title">UFI 3.0 — BDU47YY</div>
+        <div class="tab-sub">合格門檻：BTSI ≤ 1.1（鎖附 30 ± 2 N·m）</div>
+      </button>
+      <button class="tab-btn" id="tab-bdg47" onclick="selectInterface('bdg47')">
+        <div class="tab-title">UFI 3.0 — BDG47YY</div>
+        <div class="tab-sub">合格門檻：BTSI ≤ 0.8（鎖附 30 ± 2 N·m）</div>
+      </button>
+      <button class="tab-btn" id="tab-ufi2" onclick="selectInterface('ufi2')">
+        <div class="tab-title">UFI 2.0 — BDU31/34/38YY</div>
+        <div class="tab-sub">合格門檻：BTSI ≤ 1.2（參考對照）</div>
+      </button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card" id="card-btsi">
+        <div class="kpi-label">BTSI 指標</div>
+        <div class="kpi-value" id="out-btsi">—</div>
+        <div class="kpi-note" id="out-verdict">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">頭管剛性（無 Steel Dummy）</div>
+        <div class="kpi-value" id="out-k-without">—</div>
+        <div class="kpi-note">單位：N·m/°（車架本體）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">頭管剛性（含 Steel Dummy）</div>
+        <div class="kpi-value" id="out-k-with">—</div>
+        <div class="kpi-note">單位：N·m/°（組裝後）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">假塊剛性增益 / 通過下限</div>
+        <div class="kpi-value" id="out-gain">—</div>
+        <div class="kpi-note" id="out-min-k">—</div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <section class="panel">
+        <h2>
+          1. 測試治具與位移輸入
+          <span class="badge">標準：F = 98.1 N, b = 1000 mm</span>
+        </h2>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="inp-a">量測距離 a（mm，建議 400–700）</label>
+            <input type="number" id="inp-a" step="1" value="600" oninput="recalc()" />
+          </div>
+          <div class="field">
+            <label for="inp-b">施力力臂 b（mm，標準 1000）</label>
+            <input type="number" id="inp-b" step="1" value="1000" oninput="recalc()" />
+          </div>
+          <div class="field">
+            <label for="inp-f">施力負荷 F（N，10 kg = 98.1）</label>
+            <input type="number" id="inp-f" step="0.1" value="98.1" oninput="recalc()" />
+          </div>
+          <div class="field">
+            <label for="inp-cal">剛性桿校正撓度 Δx_CAL（mm）</label>
+            <input type="number" id="inp-cal" step="0.01" value="0.25" oninput="recalc()" />
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>
+          2. 未安裝 Steel Dummy 位移量測（mm）
+          <span class="badge">預載 2 min → 測 3 次</span>
+        </h2>
+        <div class="meas-grid">
+          <div class="field">
+            <label for="wo-1">第 1 次 Δx₁</label>
+            <input type="number" id="wo-1" step="0.01" value="12.80" oninput="recalc()" />
+          </div>
+          <div class="field">
+            <label for="wo-2">第 2 次 Δx₂</label>
+            <input type="number" id="wo-2" step="0.01" value="12.85" oninput="recalc()" />
+          </div>
+          <div class="field">
+            <label for="wo-3">第 3 次 Δx₃</label>
+            <input type="number" id="wo-3" step="0.01" value="12.78" oninput="recalc()" />
+          </div>
+        </div>
+        <div class="sub-stats" id="stats-wo">—</div>
+
+        <h2>
+          3. 安裝 Steel Dummy 位移量測（mm）
+          <span class="badge">扭力 30 ± 2 N·m</span>
+        </h2>
+        <div class="meas-grid">
+          <div class="field">
+            <label for="wi-1">第 1 次 Δx₁</label>
+            <input type="number" id="wi-1" step="0.01" value="10.50" oninput="recalc()" />
+          </div>
+          <div class="field">
+            <label for="wi-2">第 2 次 Δx₂</label>
+            <input type="number" id="wi-2" step="0.01" value="10.55" oninput="recalc()" />
+          </div>
+          <div class="field">
+            <label for="wi-3">第 3 次 Δx₃</label>
+            <input type="number" id="wi-3" step="0.01" value="10.48" oninput="recalc()" />
+          </div>
+        </div>
+        <div class="sub-stats" id="stats-wi">—</div>
+      </section>
+
+      <section class="panel">
+        <h2>
+          BTSI 敏感度曲線與合格區間
+          <span class="badge" id="chart-badge">門檻 ≤ 1.1</span>
+        </h2>
+        <canvas id="btsiChart" width="560" height="300"></canvas>
+        <p class="hint">曲線顯示在目前「含 Steel Dummy 剛性」不變下，車架本體剛性 k_HT (without) 對 BTSI 的影響，以及通過門檻所需的最低車架剛性。</p>
+        <div class="formula-box" id="formula-audit">—</div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const INTERFACES = {
+      bdu47: { label: 'UFI 3.0 BDU47YY', limit: 1.1 },
+      bdg47: { label: 'UFI 3.0 BDG47YY', limit: 0.8 },
+      ufi2:  { label: 'UFI 2.0 BDU31/34/38YY', limit: 1.2 }
+    };
+    let currentKey = 'bdu47';
+
+    function selectInterface(key) {
+      currentKey = key;
+      Object.keys(INTERFACES).forEach(k => {
+        document.getElementById('tab-' + k).classList.toggle('active', k === key);
+      });
+      recalc();
+    }
+
+    function applyPreset(mode) {
+      if (mode === 'pass') {
+        document.getElementById('inp-a').value = 600;
+        document.getElementById('inp-b').value = 1000;
+        document.getElementById('inp-f').value = 98.1;
+        document.getElementById('inp-cal').value = 0.25;
+        setTriplet('wo', [12.80, 12.85, 12.78]);
+        setTriplet('wi', [10.50, 10.55, 10.48]);
+      } else if (mode === 'fail') {
+        document.getElementById('inp-a').value = 600;
+        document.getElementById('inp-b').value = 1000;
+        document.getElementById('inp-f').value = 98.1;
+        document.getElementById('inp-cal').value = 0.25;
+        setTriplet('wo', [18.50, 18.60, 18.45]);
+        setTriplet('wi', [11.20, 11.25, 11.18]);
+      } else if (mode === 'fea') {
+        document.getElementById('inp-a').value = 600;
+        document.getElementById('inp-b').value = 1000;
+        document.getElementById('inp-f').value = 98.1;
+        document.getElementById('inp-cal').value = 0.00;
+        setTriplet('wo', [11.40, 11.40, 11.40]);
+        setTriplet('wi', [9.85, 9.85, 9.85]);
+      }
+      recalc();
+    }
+
+    function setTriplet(prefix, vals) {
+      vals.forEach((v, i) => {
+        document.getElementById(prefix + '-' + (i + 1)).value = v.toFixed(2);
+      });
+    }
+
+    function readNum(id) {
+      const v = parseFloat(document.getElementById(id).value);
+      return Number.isFinite(v) ? v : NaN;
+    }
+
+    function calcStiffness(avgDx, dxCal, a, b, F) {
+      const netDx = avgDx - dxCal;
+      if (netDx <= 0 || a <= 0 || b <= 0 || F <= 0) return null;
+      const angleDeg = Math.atan(netDx / a) * (180 / Math.PI);
+      const torqueNm = (b / 1000) * F;
+      const kHT = torqueNm / angleDeg;
+      return { netDx, angleDeg, torqueNm, kHT };
+    }
+
+    function recalc() {
+      const cfg = INTERFACES[currentKey];
+      const a = readNum('inp-a');
+      const b = readNum('inp-b');
+      const F = readNum('inp-f');
+      const cal = readNum('inp-cal');
+
+      const woVals = [readNum('wo-1'), readNum('wo-2'), readNum('wo-3')];
+      const wiVals = [readNum('wi-1'), readNum('wi-2'), readNum('wi-3')];
+
+      const woAvg = (woVals[0] + woVals[1] + woVals[2]) / 3;
+      const wiAvg = (wiVals[0] + wiVals[1] + wiVals[2]) / 3;
+
+      const wo = calcStiffness(woAvg, cal, a, b, F);
+      const wi = calcStiffness(wiAvg, cal, a, b, F);
+
+      document.getElementById('chart-badge').textContent = `${cfg.label} 門檻 ≤ ${cfg.limit.toFixed(1)}`;
+
+      const cardBtsi = document.getElementById('card-btsi');
+      cardBtsi.classList.remove('status-pass', 'status-fail', 'status-warn');
+
+      if (!wo || !wi) {
+        document.getElementById('out-btsi').textContent = '無效輸入';
+        document.getElementById('out-verdict').textContent = '請確認 Δx > Δx_CAL 且 a, b, F > 0';
+        cardBtsi.classList.add('status-warn');
+        return;
+      }
+
+      const btsi = ((1000 / wo.kHT) - (1000 / wi.kHT)) / 3.2;
+      const gainPct = ((wi.kHT - wo.kHT) / wo.kHT) * 100;
+      const minKWithout = 1000 / (3.2 * cfg.limit + 1000 / wi.kHT);
+
+      document.getElementById('stats-wo').innerHTML =
+        `<span>平均 Δx：<strong>${woAvg.toFixed(2)} mm</strong></span>` +
+        `<span>淨位移：<strong>${wo.netDx.toFixed(2)} mm</strong></span>` +
+        `<span>扭轉角：<strong>${wo.angleDeg.toFixed(3)}°</strong></span>`;
+
+      document.getElementById('stats-wi').innerHTML =
+        `<span>平均 Δx：<strong>${wiAvg.toFixed(2)} mm</strong></span>` +
+        `<span>淨位移：<strong>${wi.netDx.toFixed(2)} mm</strong></span>` +
+        `<span>扭轉角：<strong>${wi.angleDeg.toFixed(3)}°</strong></span>`;
+
+      document.getElementById('out-btsi').textContent = btsi.toFixed(3);
+      document.getElementById('out-k-without').textContent = wo.kHT.toFixed(2);
+      document.getElementById('out-k-with').textContent = wi.kHT.toFixed(2);
+      document.getElementById('out-gain').textContent = (gainPct >= 0 ? '+' : '') + gainPct.toFixed(1) + '%';
+      document.getElementById('out-min-k').textContent = `需 k_HT(無假塊) ≥ ${minKWithout.toFixed(1)} N·m/°`;
+
+      if (btsi < 0) {
+        cardBtsi.classList.add('status-warn');
+        document.getElementById('out-verdict').textContent = '異常：含假塊剛性低於無假塊，請檢查量測';
+      } else if (btsi <= cfg.limit) {
+        cardBtsi.classList.add('status-pass');
+        const margin = cfg.limit - btsi;
+        document.getElementById('out-verdict').textContent = `PASS 合格（距上限裕度 ${margin.toFixed(3)}）`;
+      } else {
+        cardBtsi.classList.add('status-fail');
+        const over = btsi - cfg.limit;
+        document.getElementById('out-verdict').textContent = `TOO SOFT 不合格（超出上限 +${over.toFixed(3)}）`;
+      }
+
+      document.getElementById('formula-audit').textContent =
+        `施力力矩 M = (${b} / 1000) × ${F} = ${wo.torqueNm.toFixed(2)} N·m\n` +
+        `k_HT (without) = ${wo.torqueNm.toFixed(2)} / [atan(${wo.netDx.toFixed(2)} / ${a}) × 180/π] = ${wo.kHT.toFixed(2)} N·m/°\n` +
+        `k_HT (with)    = ${wi.torqueNm.toFixed(2)} / [atan(${wi.netDx.toFixed(2)} / ${a}) × 180/π] = ${wi.kHT.toFixed(2)} N·m/°\n` +
+        `BTSI = ((1000 / ${wo.kHT.toFixed(2)}) - (1000 / ${wi.kHT.toFixed(2)})) / 3.2 = ${btsi.toFixed(3)}  (門檻 ≤ ${cfg.limit.toFixed(1)})`;
+
+      drawChart(wo.kHT, wi.kHT, btsi, cfg.limit, minKWithout);
+    }
+
+    function drawChart(kWo, kWi, btsi, limit, minK) {
+      const canvas = document.getElementById('btsiChart');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const W = Math.max(320, rect.width || 540);
+      const H = 300;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const pad = { l: 54, r: 22, t: 22, b: 44 };
+      const pw = W - pad.l - pad.r;
+      const ph = H - pad.t - pad.b;
+
+      const xMin = Math.max(25, Math.min(kWo, minK) * 0.65);
+      const xMax = Math.max(kWi * 1.15, kWo * 1.25, minK * 1.4);
+      const yMin = 0;
+      const yMax = Math.max(limit * 2.2, btsi * 1.35, 2.5);
+
+      const toX = x => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
+      const toY = y => pad.t + ph - ((y - yMin) / (yMax - yMin)) * ph;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Shaded PASS / FAIL zones
+      const yLimit = toY(limit);
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.09)';
+      ctx.fillRect(pad.l, yLimit, pw, pad.t + ph - yLimit);
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.07)';
+      ctx.fillRect(pad.l, pad.t, pw, yLimit - pad.t);
+
+      // Grid lines
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.font = '11px -apple-system, sans-serif';
+      ctx.fillStyle = '#64748b';
+      for (let i = 0; i <= 5; i++) {
+        const yv = yMin + (i / 5) * (yMax - yMin);
+        const py = toY(yv);
+        ctx.beginPath();
+        ctx.moveTo(pad.l, py);
+        ctx.lineTo(pad.l + pw, py);
+        ctx.stroke();
+        ctx.textAlign = 'right';
+        ctx.fillText(yv.toFixed(1), pad.l - 8, py + 4);
+      }
+      for (let i = 0; i <= 5; i++) {
+        const xv = xMin + (i / 5) * (xMax - xMin);
+        const px = toX(xv);
+        ctx.beginPath();
+        ctx.moveTo(px, pad.t);
+        ctx.lineTo(px, pad.t + ph);
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillText(Math.round(xv), px, pad.t + ph + 16);
+      }
+
+      // Limit horizontal dashed line
+      ctx.save();
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, yLimit);
+      ctx.lineTo(pad.l + pw, yLimit);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#b91c1c';
+      ctx.font = 'bold 11px -apple-system, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(`上限 BTSI = ${limit.toFixed(1)}`, pad.l + pw - 6, yLimit - 6);
+
+      // Sensitivity curve BTSI(k_wo) with fixed k_wi
+      ctx.strokeStyle = '#2563eb';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      let started = false;
+      const steps = 120;
+      for (let i = 0; i <= steps; i++) {
+        const x = xMin + (i / steps) * (xMax - xMin);
+        const y = ((1000 / x) - (1000 / kWi)) / 3.2;
+        if (y < yMin || y > yMax) continue;
+        const px = toX(x);
+        const py = toY(y);
+        if (!started) { ctx.moveTo(px, py); started = true; }
+        else { ctx.lineTo(px, py); }
+      }
+      ctx.stroke();
+
+      // Minimum passing k_HT marker
+      if (minK >= xMin && minK <= xMax) {
+        const mx = toX(minK);
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = '#059669';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(mx, yLimit);
+        ctx.lineTo(mx, pad.t + ph);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Current operating point
+      if (btsi >= yMin && btsi <= yMax) {
+        const cx = toX(kWo);
+        const cy = toY(btsi);
+        ctx.fillStyle = btsi <= limit ? '#059669' : '#dc2626';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 11px -apple-system, sans-serif';
+        ctx.textAlign = cx > pad.l + pw * 0.7 ? 'right' : 'left';
+        const dxLabel = cx > pad.l + pw * 0.7 ? -10 : 10;
+        ctx.fillText(`目前 (${kWo.toFixed(1)}, ${btsi.toFixed(2)})`, cx + dxLabel, cy - 8);
+      }
+
+      // Axis labels
+      ctx.fillStyle = '#334155';
+      ctx.font = 'bold 11.5px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('車架本體頭管剛性 k_HT (without Steel Dummy) [N·m/°]', pad.l + pw / 2, H - 8);
+
+      ctx.save();
+      ctx.translate(15, pad.t + ph / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('BTSI 指標', 0, 0);
+      ctx.restore();
+    }
+
+    window.addEventListener('resize', recalc);
+    recalc();
+  </script>
+</body>
+</html>
